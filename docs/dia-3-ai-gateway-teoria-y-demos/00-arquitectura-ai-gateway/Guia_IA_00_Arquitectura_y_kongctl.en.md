@@ -3,8 +3,8 @@
 On Days 1 and 2 we worked with "classic" Kong Gateway: Gateway Services, Routes and Plugins on top of a Konnect Control Plane. Day 3 moves to a different plane: **Kong AI Gateway 2.x** is a product with its **own Control Plane** and an entity model designed for AI traffic (models, providers, MCP tools and agents). This module explains that architecture and the tool we will use to govern it all day long: **kongctl**.
 
 !!! info "Reference versions for Day 3 and Day 4"
-    - **Kong AI Gateway 2.2.0** (released on September 30, 2026) — Data Plane image `kong/kong-ai-gateway:2.2.0`.
-    - **kongctl ≥ 1.20.1** — version 1.16 does not know the 2.1 and 2.2 entities.
+    - **Kong AI Gateway 2.3.3** (2.3 GA since November 4, 2026; patch 2.3.3 released November 30, 2026) — Data Plane image `kong/kong-ai-gateway:2.3.3`.
+    - **kongctl ≥ 1.22.0** — versions before 1.22.0 do not know the 2.3 entities.
     - The Control Plane (AI Gateway in Konnect) and the Data Plane must run **exactly** the same version; if they do not match, the DP does not receive the configuration.
 
 ---
@@ -58,7 +58,7 @@ flowchart LR
 
   subgraph Konnect ["KONG KONNECT (SaaS)"]
     direction TB
-    AIGW["AI Gateway 2.2: TUPREFIJO-ai-gw<br/>Models · Providers · Policies<br/>MCP Servers · Agents · Consumers · Vault"]:::inner_cp
+    AIGW["AI Gateway 2.3: TUPREFIJO-ai-gw<br/>Models · Providers · Policies<br/>MCP Servers · Agents · Consumers · Vault"]:::inner_cp
     KA["AI Analytics<br/>tokens · cost · latency"]:::inner_cp
   end
   Konnect:::cp_style
@@ -68,7 +68,7 @@ flowchart LR
 
   subgraph Local ["LOCAL DOCKER (aigw-lab network)"]
     direction TB
-    DP["Data Plane<br/>kong/kong-ai-gateway:2.2.0<br/>:8010"]:::inner_dp
+    DP["Data Plane<br/>kong/kong-ai-gateway:2.3.3<br/>:8010"]:::inner_dp
     R[("Redis Stack<br/>vectors · cache · quotas")]:::inner_dp
     O["Ollama<br/>llama3.2:1b · qwen3:0.6b<br/>nomic-embed-text"]:::inner_dp
     W["WireMock<br/>REST core banking · A2A agents"]:::inner_dp
@@ -92,7 +92,7 @@ flowchart LR
 **Key points of the architecture:**
 
 - **Control Plane (Konnect):** the AI Gateway is a Konnect entity with its own configuration and telemetry endpoints. Models, providers, policies, MCP servers, agents, consumers and the vault live there.
-- **Data Plane:** a `kong/kong-ai-gateway:2.2.0` container that connects over mTLS (with a certificate registered in the AI Gateway) and processes the traffic. **It is stateless**: quotas, cache and vectors are stored in **Redis**, which is why it scales to N replicas.
+- **Data Plane:** a `kong/kong-ai-gateway:2.3.3` container that connects over mTLS (with a certificate registered in the AI Gateway) and processes the traffic. **It is stateless**: quotas, cache and vectors are stored in **Redis**, which is why it scales to N replicas.
 - **A single OpenAI-compatible endpoint:** `POST /v1/chat/completions`. The client picks an **alias** in the `model` field of the body (`chat`, `codigo`, `auto`...) and the gateway decides the provider, target, failover, policies and cost.
 - **Identity:** the AI Gateway key-auth uses the `apikey` header. Watch out: it does **not** strip the `Bearer` prefix, so with the OpenAI SDKs `apikey` is sent as an extra header (`default_headers`).
 
@@ -101,7 +101,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     participant App as App / Agent
-    participant DP as AI Gateway (DP 2.2)
+    participant DP as AI Gateway (DP 2.3)
     participant Redis as Redis
     participant LLM as Provider (Ollama / cloud)
     participant KA as Konnect Analytics + OTel
@@ -186,15 +186,15 @@ ai_gateway_model_providers:
 
 ### Demo 1: The AI Gateway in Konnect (5 min)
 
-1. In Konnect, open **AI Gateway** → `instructor-ai-gw`. Show that **version 2.2** is selected.
+1. In Konnect, open **AI Gateway** → `instructor-ai-gw`. Show that **version 2.3** is selected.
 2. Walk through the sections: **Models**, **Model Providers**, **Policies**, **MCP Servers**, **Agents**, **Consumers**, **Vaults**, **Data Plane Nodes**, **Analytics**.
 3. Point out in **Data Plane Nodes** that there are no connected nodes yet.
 
-### Demo 2: Bringing up the 2.2 Data Plane (10 min)
+### Demo 2: Bringing up the 2.3 Data Plane (10 min)
 
 ```bash
 kong-env aigw-curso                 # instructor profile: KONNECT_TOKEN, DEMO_PREFIX=instructor, optional keys
-kongctl version                     # >= 1.20.1
+kongctl version                     # >= 1.22.0
 ./workshop-assets/dia-4/scripts/setup_lab.sh
 ```
 
@@ -203,10 +203,10 @@ While it runs, explain each step the script prints:
 - It discovers the `instructor-ai-gw` AI Gateway through the `GET /v1/ai-gateways` API and stores its ID.
 - It generates the consumers' API keys **outside the repository** (`~/.kong-workshop/aigw-lab/.env.generated`).
 - It generates the DP certificate and registers it with `POST /v1/ai-gateways/{id}/data-plane-certificates`.
-- It reads the gateway's `configuration` and `telemetry` endpoints and brings up the 2.2 DP + Redis + WireMock + Ollama.
+- It reads the gateway's `configuration` and `telemetry` endpoints and brings up the 2.3 DP + Redis + WireMock + Ollama.
 - It downloads the open-weight models and applies the base configuration with kongctl.
 
-When it finishes, go back to **Data Plane Nodes**: the `aigw-lab-dp-instructor` node shows up as connected with version 2.2.0.
+When it finishes, go back to **Data Plane Nodes**: the `aigw-lab-dp-instructor` node shows up as connected with version 2.3.3.
 
 ### Demo 3: kongctl diff → apply → sync (10 min)
 
@@ -251,8 +251,8 @@ curl -s http://localhost:8010/v1/chat/completions \
 | Question | Short answer |
 | :--- | :--- |
 | Where is it configured? | In the Konnect AI Gateway, with kongctl (YAML in Git) |
-| Where does the traffic run? | In the `kong/kong-ai-gateway:2.2.0` Data Plane, inside the bank's network |
+| Where does the traffic run? | In the `kong/kong-ai-gateway:2.3.3` Data Plane, inside the bank's network |
 | What changes for the apps? | Only the `base_url` and the `apikey` header; `model` is an alias |
-| What do you need to watch out for? | Same CP/DP version, kongctl ≥ 1.20.1, and the fact that `sync` deletes anything not declared |
+| What do you need to watch out for? | Same CP/DP version, kongctl ≥ 1.22.0, and the fact that `sync` deletes anything not declared |
 
 ➡️ Hands-on: [AI Lab 00 — AI Gateway Setup](../../dia-4-ai-gateway-labs/Lab_IA_00_Setup.md)

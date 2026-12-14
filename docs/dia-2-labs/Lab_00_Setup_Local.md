@@ -91,7 +91,7 @@ Si prefieres correr todo en tu propia máquina (Windows, Mac o Linux), necesitas
 
 - **Docker / Docker Compose**
 
-- **decK** (versión `1.65.1` o superior)
+- **decK** (versión `1.70.3` o superior)
 - **cURL**
 
 - **Git**

@@ -2,7 +2,7 @@
 # ============================================================
 # run_all_labs_dia4.sh (Validación Día 4 — AI Gateway Labs)
 # Validación interactiva/automatizada de los Laboratorios IA
-# del Kong Training (AI Gateway 2.2, modelos open-weight locales).
+# del Kong Training (AI Gateway 2.3, modelos open-weight locales).
 #
 # Uso:
 #   ./run_all_labs_dia4.sh                 # menú interactivo
@@ -11,7 +11,7 @@
 #   ./run_all_labs_dia4.sh --auto --solucion
 #
 # Requisitos: KONNECT_TOKEN y DEMO_PREFIX exportados; AI Gateway
-# "<DEMO_PREFIX>-ai-gw" (versión 2.2) creado en Konnect; kongctl >= 1.20.1.
+# "<DEMO_PREFIX>-ai-gw" (versión 2.3) creado en Konnect; kongctl >= 1.22.0.
 # Helpers del AI Gateway: workshop-assets/dia-4/scripts/common.sh
 # ============================================================
 
@@ -90,7 +90,7 @@ sync_lab() {  # sync_lab <NN>
 # ============================================================
 
 lab_ia_00_setup() {
-  header "Lab IA 00: Setup del AI Gateway 2.2 (Konnect + DP local + Ollama)"
+  header "Lab IA 00: Setup del AI Gateway 2.3 (Konnect + DP local + Ollama)"
   check_env
   mostrar_cmd "${DIA4}/scripts/setup_lab.sh"
   if bash "${DIA4}/scripts/setup_lab.sh"; then pass "Entorno del AI Gateway listo"; else fail "setup_lab.sh falló"; return 1; fi
@@ -349,7 +349,7 @@ ejecutar_todos() {
 menu() {
   while true; do
     clear
-    header "Selector de Laboratorios Día 4 — AI Gateway 2.2"
+    header "Selector de Laboratorios Día 4 — AI Gateway 2.3"
     echo -e "  ${BOLD}Modo:${NC} ${SOLUCION:-enunciado (config/)}  (usa --solucion para validar las soluciones)\n"
     echo "  0) Lab IA 00: Setup del AI Gateway (Konnect + DP + Ollama)"
     echo "  1) Lab IA 01: Multi-LLM, failover y passthrough"

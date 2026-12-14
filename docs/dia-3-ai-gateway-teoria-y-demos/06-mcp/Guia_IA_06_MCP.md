@@ -81,7 +81,7 @@ flowchart LR
 | **Token Vault** (agentes sin credenciales de larga duración) | Coming soon | — |
 
 !!! note "Catálogo de APIs para IDEs (Konnect MCP Server detrás del gateway)"
-    El Demo Track publica el Konnect MCP Server con un `passthrough-listener` (identidad y ACL del gateway, credencial del upstream en el vault). **Limitación conocida:** con kongctl 1.20.x la API de AI Gateway 2.2 sólo acepta `upstream.auth` de tipo `aws`; la inyección de un *bearer token* hacia el upstream no está soportada todavía, por lo que ese escenario devuelve `401` del MCP de Konnect. Se menciona como roadmap, no se demuestra.
+    El Demo Track publica el Konnect MCP Server con un `passthrough-listener` (identidad y ACL del gateway, credencial del upstream en el vault). **Limitación conocida:** con kongctl < 1.22 la API de AI Gateway 2.2 sólo acepta `upstream.auth` de tipo `aws`; la inyección de un *bearer token* hacia el upstream no está soportada todavía, por lo que ese escenario devuelve `401` del MCP de Konnect. Se menciona como roadmap, no se demuestra.
 
 ---
 

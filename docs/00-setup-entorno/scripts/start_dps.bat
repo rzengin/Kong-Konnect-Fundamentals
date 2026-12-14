@@ -33,6 +33,6 @@ docker run -d --name kong-dp ^
   -e "KONG_TRUSTED_IPS=0.0.0.0/0,::/0" ^
   -e "KONG_REAL_IP_HEADER=X-Real-Ip" ^
   -v "%cd%\certs\mock:/certs" ^
-  kong/kong-gateway:latest
+  kong/kong-gateway:3.16.0.5
 
 echo Done.

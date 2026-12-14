@@ -34,9 +34,9 @@ Our work during the workshop will be to expose, secure, and manage traffic to th
 - **Event Gateway**: Asynchronous integration by sending messages to Kafka topics (Event-Driven Architecture).
 
 ### Day 3: AI Gateway — Theory and Demonstrations
-**Kong AI Gateway 2.2 on Konnect, governed with kongctl**
+**Kong AI Gateway 2.3 on Konnect, governed with kongctl**
 
-- **2.x architecture**: dedicated Control Plane in Konnect (models, providers, policies, MCP, agents), `kong/kong-ai-gateway:2.2.0` Data Plane and APIOps with kongctl.
+- **2.x architecture**: dedicated Control Plane in Konnect (models, providers, policies, MCP, agents), `kong/kong-ai-gateway:2.3.3` Data Plane and APIOps with kongctl.
 - **Access and governance**: one OpenAI-compatible endpoint for local and commercial models, failover, passthrough, per-model ACLs, token quotas and USD budgets.
 - **Security and optimization**: guardrails (regex and semantic), PII, semantic routing, semantic caching, compression and managed RAG.
 - **Agents**: REST APIs as MCP tools with per-agent ACLs, A2A, AI observability (OpenObserve + Phoenix), FinOps and Metering & Billing; AI Summit 2026 announcements.
@@ -44,7 +44,7 @@ Our work during the workshop will be to expose, secure, and manage traffic to th
 ### Day 4: AI Gateway — Hands-On Labs
 **Every participant builds their own AI Gateway, with no paid API keys**
 
-- **Setup**: AI Gateway in Konnect + 2.2 Data Plane on Docker + Ollama with small open-weight models (CPU).
+- **Setup**: AI Gateway in Konnect + 2.3 Data Plane on Docker + Ollama with small open-weight models (CPU).
 - **Labs**: multi-LLM and failover, quotas and budget, guardrails, semantics and caching, RAG, MCP, A2A, observability.
 - **Final challenge**: governed credit assistant (banking).
 
@@ -105,12 +105,12 @@ The workshop is planned over four structured days: Days 1 and 2 from **08:00 to 
 | **14:50 - 15:05** | - | *Coffee Break* |
 | **15:05 - 15:50** | Afternoon (Ops) | AI Module 08: AI Observability and FinOps, Metering & Billing |
 | **15:50 - 16:10** | Afternoon (All) | AI Module 09: AI Summit 2026 announcements and roadmap |
-| **16:10 - 16:30** | Afternoon (All) | **Environment Health Check** for Day 4 (kongctl ≥ 1.20.1, Docker, model downloads) |
+| **16:10 - 16:30** | Afternoon (All) | **Environment Health Check** for Day 4 (kongctl ≥ 1.22.0, Docker, model downloads) |
 
 ### Day 4: AI Gateway — Hands-On Labs
 | Time | Block | Lab |
 |---------|--------|-------------|
-| **08:00 - 08:45** | Morning (All) | **AI Lab 00:** AI Gateway Setup (Konnect + DP 2.2 + Ollama) |
+| **08:00 - 08:45** | Morning (All) | **AI Lab 00:** AI Gateway Setup (Konnect + DP 2.3 + Ollama) |
 | **08:45 - 09:20** | Morning (Dev) | **AI Lab 01:** Multi-LLM, failover and passthrough |
 | **09:20 - 10:00** | Morning (Sec) | **AI Lab 02:** Governance: ACLs, quotas and budget |
 | **10:00 - 10:15** | - | *Coffee Break* |

@@ -37,7 +37,7 @@ flowchart LR
 | Temas proibidos | `ai-semantic-prompt-guard` | **Embeddings** + similaridade contra `deny_prompts` (Redis) | `400` mesmo que as palavras mudem |
 | PII | `ai-sanitizer` + AI PII service | Detecção de entidades (email, telefone, documento, conta...) | É anonimizada na saída e **restaurada** na resposta |
 
-Outros guardrails disponíveis como policy no AI Gateway 2.2: `ai-aws-guardrails`, `ai-azure-content-safety`, `ai-gcp-model-armor`, `ai-lakera-guard`, `ai-nvidia-nemo-guardrail`, `ai-custom-guardrail`, `ai-semantic-response-guard` (sobre a **resposta**) e `ai-llm-as-judge`.
+Outros guardrails disponíveis como policy no AI Gateway 2.2+: `ai-aws-guardrails`, `ai-azure-content-safety`, `ai-gcp-model-armor`, `ai-lakera-guard`, `ai-nvidia-nemo-guardrail`, `ai-custom-guardrail`, `ai-semantic-response-guard` (sobre a **resposta**) e `ai-llm-as-judge`.
 
 ### 1.2 Regex vs. semântica
 

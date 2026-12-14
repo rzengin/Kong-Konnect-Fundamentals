@@ -90,7 +90,7 @@ If you prefer to run everything on your own machine (Windows, Mac, or Linux), yo
 
 -   **Docker / Docker Compose**
 
--   **decK** (version `1.65.1` or higher)
+-   **decK** (version `1.70.3` or higher)
 -   **cURL**
 
 -   **Git**

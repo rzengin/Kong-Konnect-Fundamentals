@@ -17,7 +17,7 @@ flowchart LR
   classDef obs fill:#d1fae5,stroke:#059669,stroke-width:2px,color:#064e3b,rx:10,ry:10;
   classDef bill fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12,rx:10,ry:10;
 
-  DP["AI Gateway DP 2.2"]:::dp
+  DP["AI Gateway DP 2.3"]:::dp
   KA["1 · Konnect Analytics de IA<br/>automático: tokens, custo,<br/>latência, cache hits, 429, MCP, A2A"]:::cp
   OT["OTel Collector :4318<br/>rede kong-workshop"]:::obs
   OO[("2a · OpenObserve :5080<br/>traces · métricas · logs<br/>dashboards · alertas")]:::obs

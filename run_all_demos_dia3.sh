@@ -10,7 +10,7 @@
 #
 # Requisitos del instructor (perfil kong-env, p. ej. `kong-env aigw-curso`):
 #   KONNECT_TOKEN, DEMO_PREFIX (p. ej. "instructor"), KONNECT_ADDR (opcional)
-#   AI Gateway "<DEMO_PREFIX>-ai-gw" versión 2.2 creado en Konnect
+#   AI Gateway "<DEMO_PREFIX>-ai-gw" versión 2.3 creado en Konnect
 #   Opcionales:  WITH_CLOUD=1 (+ OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY)
 #                WITH_DEMO_EXTRAS=1 (PII con imagen privada ai-pii, Headroom, custom policy)
 #                WITH_METERING=1 (+ METERING_INGEST_TOKEN; add-on Metering & Billing)
@@ -95,13 +95,13 @@ aplicar() {
 
 demo_ia_00() {
   header "Módulo IA 00: Arquitectura AI Gateway 2.x en Konnect y kongctl"
-  step "Prerrequisitos: kongctl >= 1.20.1 y AI Gateway '${DEMO_PREFIX}-ai-gw' (versión 2.2) en Konnect"
+  step "Prerrequisitos: kongctl >= 1.22.0 y AI Gateway '${DEMO_PREFIX}-ai-gw' (versión 2.3) en Konnect"
   mostrar_cmd "kongctl version"
   kongctl version 2>/dev/null | head -1
-  if kongctl_version_ok; then pass "kongctl compatible con AI Gateway 2.2"; else fail "kongctl anterior a ${KONGCTL_MIN_VERSION}"; return 1; fi
+  if kongctl_version_ok; then pass "kongctl compatible con AI Gateway 2.3"; else fail "kongctl anterior a ${KONGCTL_MIN_VERSION}"; return 1; fi
   pausa
 
-  step "Demostración 2: Levantar el Data Plane 2.2 + Redis + WireMock + Ollama (idempotente)"
+  step "Demostración 2: Levantar el Data Plane 2.3 + Redis + WireMock + Ollama (idempotente)"
   mostrar_cmd "${DIA4}/scripts/setup_lab.sh"
   if bash "${DIA4}/scripts/setup_lab.sh"; then pass "Entorno del AI Gateway listo"; else fail "setup_lab.sh falló"; return 1; fi
   aigw_load_env

@@ -2,7 +2,7 @@
 # Día 4 · AI Gateway Labs — entorno local del participante (Docker)
 #
 # El Control Plane es el AI Gateway del participante en Konnect
-# ("<DEMO_PREFIX>-ai-gw", versión 2.2). Aquí corren el Data Plane y los servicios
+# ("<DEMO_PREFIX>-ai-gw", versión 2.3). Aquí corren el Data Plane y los servicios
 # de apoyo. Lo levanta scripts/setup_lab.sh (no hace falta llamarlo a mano).
 #
 #   puerto host   servicio
@@ -31,7 +31,7 @@ networks:
 services:
   # ---------------------------------------------------------------- Data Plane
   kong-dp:
-    image: ${KONG_DP_IMAGE:-kong/kong-ai-gateway:2.2.0}   # versión IDÉNTICA a la del AI Gateway en Konnect
+    image: ${KONG_DP_IMAGE:-kong/kong-ai-gateway:2.3.3}   # versión IDÉNTICA a la del AI Gateway en Konnect
     container_name: aigw-lab-dp
     hostname: aigw-lab-dp-${DEMO_PREFIX:-alumno}
     restart: unless-stopped

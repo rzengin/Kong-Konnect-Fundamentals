@@ -21,7 +21,7 @@ Hacerlo al terminar la entrega, sobre el último commit de `main` que se usó (v
 git switch main && git pull
 git log --format='%h %ad %s' --date=iso -10        # identificar el commit usado en la entrega
 
-git tag -a v2026-11-acme <commit> -m "Entrega a ACME (2026-11-12/13). Días 1–2, español, Kong Gateway 3.15."
+git tag -a v2026-11-acme <commit> -m "Entrega a ACME (2026-11-12/13). Días 1–2, español, Kong Gateway 3.16."
 git push origin v2026-11-acme                      # push normal del tag (nunca --force)
 ```
 
