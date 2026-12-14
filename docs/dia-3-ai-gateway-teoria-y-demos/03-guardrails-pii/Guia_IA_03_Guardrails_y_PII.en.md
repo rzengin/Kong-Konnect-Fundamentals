@@ -73,6 +73,14 @@ config:
 | LLM06 Excessive Agency | ACLs for MCP tools and agents (AI Modules 06 and 07) |
 | LLM10 Unbounded Consumption | Token quotas and budget (AI Module 02) |
 
+### 1.5 What's new in AI Gateway 2.3 for guardrails and compliance
+
+- **`log_blocked_content`** in `ai-prompt-guard`, `ai-semantic-prompt-guard` and `ai-semantic-response-guard`: logs the blocked content for auditing. Enable it only if the log destination complies with the bank's retention and personal-data rules.
+- **`log_sanitization`** (opt-in) in the logging plugins (`http-log`, `file-log`, `tcp-log`, `udp-log`, `syslog`, `loggly`, `solace-log`, `kafka-log`): redacts sensitive data before the log entry is emitted.
+- **Breaking change in `ai-nvidia-nemo-guardrail`:** the default authentication prefix is now empty (it used to be `Bearer `) and the response guard evaluates the whole conversation, not only the assistant answer. If a customer uses NeMo Guardrails, review its configuration before upgrading.
+
+Optional exercise: see "Optional extension (AI Gateway 2.3)" in AI Lab 03.
+
 ---
 
 ## 2. Configuration (kongctl)

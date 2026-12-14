@@ -62,7 +62,7 @@ consumed by installing basic tools or resolving network blocks.
 | jq | Command-line JSON processor (v1.6+) | Read JSON responses from APIs and scripts. |
 | decK | decK CLI (v1.70+) or version indicated by the instructor | Synchronize services, routes, plugins, and consumers against Konnect. |
 | kongctl | kongctl CLI (v1.22.0+) | Days 3–4: declarative configuration of the AI Gateway in Konnect (see [section 8](#8-days-3-and-4-ai-gateway-additional-requirements)). |
-| Insomnia | Insomnia desktop application (v8.0+) | Import collections, OpenAPI, and run manual tests or Runner. |
+| Insomnia | Insomnia desktop application (v8.0+; 13.5+ recommended, which shows Konnect plugins per route and integrates Konnect Debugger) | Import collections, OpenAPI, and run manual tests or Runner. |
 | Terraform | Terraform CLI (v1.5+), required for APIOps/Portal/Catalog exercises | Manage platform resources when the lab includes it. |
 | Node.js / npm / inso | Node.js LTS (v18+) and, if applicable, Insomnia CLI | Run terminal tests with inso and supporting utilities. |
 | Editor | VS Code or another text editor | Edit YAML, OpenAPI, .env, and scripts. |

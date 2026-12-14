@@ -52,11 +52,21 @@ flowchart LR
 | Who is close to their budget? | Budget policy (AI Module 02) + alerts in OpenObserve |
 | How much do I bill each customer / business unit? | Metering & Billing (meter → feature → plan → customer → invoice) |
 
-**AI Summit 2026:** **AI Cost Management** (spend attribution per agent/model) and **Advanced AI Observability** (traces of multi-turn conversations) are in **early access**: today, per-target costs already feed Analytics and OTel traces can be seen in OpenObserve/Phoenix.
+**AI Management in Konnect (November 4, 2026):** **AI Cost Management** (price catalog, spend attribution by team, *harness* or app, hard and soft budgets, cost dashboard) is available and included with AI Gateway on Konnect, with no separate SKU; the *Opportunities* feature is still announced as *coming soon*. **Advanced AI Observability** session- and turn-level tracing (agent steps, tools and models) is listed as *coming soon* in the announcement. In the course, per-target costs feed Analytics and OTel traces are viewed in OpenObserve/Phoenix.
 
 ### 1.4 Extensibility: Custom Policies (2.2)
 
 `ai_gateway_custom_policies` (`type: streaming`) lets you publish **Lua code** from Konnect to all Data Planes **without rebuilding images** (GA in the product, **beta** in kongctl). Example from the Demo Track: a policy that adds `X-Gobierno-IA` and `X-Gobierno-Consumer` to every response (`workshop-assets/dia-3/config/demo_80_custom_policy.yaml`).
+
+### 1.5 What's new in AI Gateway 2.3 for FinOps and observability
+
+- **Dynamic pricing** (`dynamic_pricing`, on by default): a node-level price catalog that `ai-proxy-advanced` uses to compute the cost of each request. It refreshes every 60 s from `dynamic_pricing_uri` (`http(s)://`, or `file://` for air-gapped environments); on Konnect gateways, when unset, the Konnect catalog is used. It supports *overrides* with an end date for negotiated prices.
+- **Provider tool costs** (web search, web fetch, file search, remote MCP), added to `usage.cost` and broken down in `usage.tool_cost`.
+- **Cost tags:** `ai-cost-*` headers (or configured names) that reach Analytics as `ai_cost.*` fields, to charge spend to a project, cost center or channel.
+- **Metrics:** `input_tokens` / `output_tokens` with breakdowns for every GenAI category (embeddings included); Headroom compression metrics in Analytics; in the `opentelemetry` plugin, `metrics.enable_credential_attribute` and `metrics.enable_principal_attribute` add the credential or principal to token and cost metrics (`gen_ai.client.token.usage`, `kong.gen_ai.llm.cost`).
+
+!!! note "Why it matters in banking"
+    With dynamic pricing and cost tags, AI spend can be charged to cost centers with the same detail as the rest of the infrastructure, and with `file://` it works on Data Planes without Internet egress. Kong also published a guide to integrate the AI Gateway with FinOps platforms (November 5, 2026).
 
 ---
 

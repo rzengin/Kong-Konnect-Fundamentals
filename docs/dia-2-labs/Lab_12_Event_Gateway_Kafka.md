@@ -1,9 +1,12 @@
-# Laboratorio 12: Event Gateway con Kafka
+# Laboratorio 12: Kafka desde Kong Gateway (`kafka-upstream`)
 
-En este laboratorio vamos a utilizar Kong Gateway como un **Event Gateway**. 
+En este laboratorio vamos a usar Kong Gateway como **puente HTTP → Kafka** con el plugin `kafka-upstream`. 
 A diferencia del proxy tradicional HTTP a HTTP, Kong interceptará una petición REST entrante y la transformará en un mensaje enviado asíncronamente a un tópico de **Apache Kafka**. 
 
 Además, para mejorar la experiencia del cliente (que de otro modo recibiría un HTTP 200 vacío o un error si no hay upstream), utilizaremos el plugin de transformación de respuesta para interceptar el 200 OK y devolver un mensaje de confirmación en formato JSON.
+
+!!! note "Kong Gateway con Kafka vs. Kong Event Gateway"
+    Este laboratorio usa el plugin `kafka-upstream` de **Kong Gateway**, que convierte una petición HTTP en un mensaje de Kafka. **Kong Event Gateway** es otro producto de Kong: un proxy nativo del protocolo Kafka, gestionado desde Konnect, que se ubica delante de los clusters existentes. Su versión 1.3 (27/10/2026) suma validación de peticiones Kafka con reglas, enmascaramiento de campos, transcodificación Avro↔JSON con Schema Registry y autenticación AWS IAM hacia Amazon MSK. Conviene no mezclar ambos nombres frente al cliente.
 
 ## Objetivos
 1. Configurar una ruta que utilice el plugin `kafka-upstream`.

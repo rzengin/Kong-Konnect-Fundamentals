@@ -61,6 +61,16 @@ Below is a list of the main official plugins available in the Kong ecosystem, cl
 
  **[Explore all plugins in the Kong Plugin Hub](https://docs.konghq.com/hub/)**
 
+### What's new in Kong Gateway 3.16 for plugins
+
+The course uses Kong Gateway **3.16.0.5** (3.16 was released on September 15, 2026).
+
+- **Dynamic plugin fields with CEL (*expressible fields*):** some configuration fields can be computed per request with a CEL expression, falling back to the static value if the expression fails. Examples: `limit` and `custom_key` in `rate-limiting-advanced`, `custom_key` in `rate-limiting`, and `allow_when` / `deny_when` rules in `acl`.
+- **Dynamic plugin ordering:** a new opt-in `priority_preserving` algorithm; the previous one is now called `legacy` (`plugin_ordering_algorithm` parameter).
+- **Log without blocking (*tap mode*):** `request-validator` can log invalid requests without rejecting them, as `json-threat-protection` already did. Useful to introduce validations in production safely.
+- **Kafka:** `kafka-upstream`, `kafka-log` and `confluent` can compress messages.
+- **Breaking change:** the CEL engine for plugin conditions moved from `cel-rust` to `cel-cpp`. For example, a missing map key now raises a `no such key` error instead of returning `null`. The course demos do not use CEL conditions, but customers that do should review them before upgrading.
+
 ---
 
 ## Demonstration Sequence

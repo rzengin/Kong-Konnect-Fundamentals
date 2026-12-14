@@ -124,6 +124,13 @@ A través del Portal y el Catalog integrado, se habilita el **Application Regist
 
 - **Interactive Documentation**: Dentro del portal, los esquemas OAS del catálogo se renderizan proporcionando una consola interactiva ("Try it out") que genera fragmentos de código listos para usarse y permite lanzar peticiones de prueba directamente desde el navegador.
 
+### Novedad (17/11/2026): temas, layouts y navegación
+
+El Dev Portal de Konnect suma **temas** (`theme.name`: `mesa`, `grove`, `pebble` u `ocean`, más `theme.border_radius`), **cinco layouts de página** que cada página elige con una propiedad del *front matter*, y **navegación configurable** para todo el portal (grupos y elementos de la barra lateral). Todo es opcional: las páginas construidas con componentes y snippets siguen funcionando. En la Demostración 7 conviene mostrar el cambio de tema antes de editar páginas a mano.
+
+!!! warning "Revisar antes de dictar"
+    La UI de personalización cambió con esta versión: verificar que los pasos y nombres de menú de la Demostración 7 coinciden con lo que muestra Konnect.
+
 ---
 
 ## Secuencia de Demostraciones

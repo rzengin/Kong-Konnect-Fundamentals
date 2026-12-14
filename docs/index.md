@@ -35,7 +35,7 @@ Nuestro trabajo durante el workshop será exponer, asegurar y gestionar el tráf
 - **Setup y Ruteo**: Inicialización del entorno local y despliegue declarativo de rutas.
 - **Plugins y Portales**: Transformaciones de payload, ruteo inteligente y publicación de catálogos OAS.
 - **Operaciones y Seguridad**: Despliegue de observabilidad local (OTel Collector + OpenObserve + Phoenix), aplicación de Key Auth, restricción de IPs y OIDC.
-- **Event Gateway**: Integración asíncrona enviando mensajes a tópicos de Kafka (Event-Driven Architecture).
+- **Kafka desde Kong Gateway** (`kafka-upstream`): integración asíncrona enviando mensajes a tópicos de Kafka (Event-Driven Architecture).
 
 ### Día 3: AI Gateway — Teoría y Demostraciones
 **Kong AI Gateway 2.3 sobre Konnect, gobernado con kongctl**
@@ -43,7 +43,7 @@ Nuestro trabajo durante el workshop será exponer, asegurar y gestionar el tráf
 - **Arquitectura 2.x**: Control Plane propio en Konnect (modelos, proveedores, policies, MCP, agentes), Data Plane `kong/kong-ai-gateway:2.3.3` y APIOps con kongctl.
 - **Acceso y gobierno**: un endpoint OpenAI-compatible para modelos locales y comerciales, failover, passthrough, ACL por modelo, cuotas de tokens y presupuesto en USD.
 - **Seguridad y optimización**: guardrails (regex y semánticos), PII, ruteo semántico, caché semántica, compresión y RAG gestionado.
-- **Agentes**: APIs REST como tools MCP con ACL por agente, A2A, observabilidad de IA (OpenObserve + Phoenix), FinOps y Metering & Billing; novedades del AI Summit 2026.
+- **Agentes**: APIs REST como tools MCP con ACL por agente, A2A, observabilidad de IA (OpenObserve + Phoenix), FinOps y Metering & Billing; novedades de AI Gateway 2.3 (Token Vault, políticas por principal, precios dinámicos) y de AI Management en Konnect.
 
 ### Día 4: AI Gateway — Hands-On Labs
 **Cada participante construye su propio AI Gateway, sin claves de pago**
@@ -108,7 +108,7 @@ El workshop está planificado en cuatro jornadas estructuradas: los Días 1 y 2 
 | **14:25 - 14:50** | Tarde (Dev) | Módulo IA 07: Agentes y A2A |
 | **14:50 - 15:05** | - | *Coffee Break* |
 | **15:05 - 15:50** | Tarde (Ops) | Módulo IA 08: Observabilidad y FinOps de IA, Metering & Billing |
-| **15:50 - 16:10** | Tarde (Todos)| Módulo IA 09: Novedades AI Summit 2026 y roadmap |
+| **15:50 - 16:10** | Tarde (Todos)| Módulo IA 09: Novedades de AI Gateway 2.3 y roadmap |
 | **16:10 - 16:30** | Tarde (Todos)| **Health Check de entornos** para el Día 4 (kongctl ≥ 1.22.0, Docker, descarga de modelos) |
 
 ### Día 4: AI Gateway — Hands-On Labs
@@ -130,4 +130,4 @@ El workshop está planificado en cuatro jornadas estructuradas: los Días 1 y 2 
 | **15:50 - 16:15** | Tarde (Todos)| Cierre del curso, limpieza de entornos (`aplicar.sh 00`, `teardown.sh --all`) y próximos pasos |
 
 !!! note "Contenido opcional"
-    Las demos complementarias del Día 1 (ITSM, Secretos, OWASP / WAF) y el Lab 12 (Event Gateway con Kafka) no figuran en la agenda base: se programan según el tiempo disponible y el perfil de la audiencia.
+    Las demos complementarias del Día 1 (ITSM, Secretos, OWASP / WAF) y el Lab 12 (Kafka desde Kong Gateway) no figuran en la agenda base: se programan según el tiempo disponible y el perfil de la audiencia.

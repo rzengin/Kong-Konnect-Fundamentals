@@ -69,7 +69,15 @@ ai_gateway_agents:
 - Desde 2.2 existe además autenticación **AWS IAM / SigV4** hacia **Bedrock AgentCore** (GA).
 
 !!! note "Del lado de la plataforma (AI Summit 2026)"
-    **Webhook Engine** (agentes disparados por eventos) está en *private beta*; **Agent & MCP Registry** y **Token Vault** están anunciados como *coming soon*. No forman parte de las demos.
+    **Webhook Engine** (agentes disparados por eventos) figuraba en *private beta* y **Agent & MCP Registry** como *coming soon*; no encontramos cambios de estado al 14/12/2026. **Token Vault** se lanzó el 04/11/2026 (ver Módulo IA 06). Ninguno forma parte de las demos.
+
+### 1.4 Novedad 2.3: identidad delegada para agentes
+
+El plugin `openid-connect` de 2.3 suma piezas para que un agente actúe **en nombre de** un usuario sin compartir sus credenciales:
+
+- **Token exchange con *actor token*** (RFC 8693): el token intercambiado indica quién es el usuario (*subject*) y qué agente actúa (*actor*), útil para auditoría.
+- **On-Behalf-Of de Microsoft Entra ID** (`token_exchange.grant_type = jwt_bearer`, RFC 7523).
+- `token_exchange.subject_token_issuers[]` con `verify_signature`, `jwks_uri` y `deny_on_mismatch`: verificar la firma del token de origen y rechazar los de un emisor conocido que no cumplen las condiciones.
 
 ---
 

@@ -430,15 +430,15 @@ demo_ia_08() {
 }
 
 demo_ia_09() {
-  header "Módulo IA 09: Novedades AI Gateway 2.1/2.2, AI Summit 2026 y roadmap"
+  header "Módulo IA 09: Novedades AI Gateway 2.3, AI Management en Konnect y roadmap"
   echo -e "${YELLOW}NOTA: Módulo de presentación (sin comandos). Usar las tablas de${NC}"
   echo -e "${YELLOW}docs/dia-3-ai-gateway-teoria-y-demos/09-novedades-roadmap/Guia_IA_09_Novedades_AI_Summit_2026.md${NC}"
   echo ""
-  echo -e " ${GREEN}${BOLD}GA${NC}            AI Gateway 2.2 (passthrough, custom policies*, cuotas por credencial, OTel OpenInference/mTLS,"
-  echo -e "               bundling MCP, passthrough-listener, Metering & Billing add-on), Context Mesh, Konnect Catalog, AI Registry"
-  echo -e " ${YELLOW}${BOLD}Preview${NC}       Headroom (tech preview) · AI Cost Management y Advanced AI Observability (early access)"
-  echo -e "               Webhook Engine (private beta)"
-  echo -e " ${WHITE}${BOLD}Coming soon${NC}   Agent & MCP Registry · Token Vault"
+  echo -e " ${GREEN}${BOLD}GA${NC}            AI Gateway 2.3 (Token Vault, políticas por principal, access-policy-engine/Cedar,"
+  echo -e "               precios dinámicos, failover http_5xx, ACL y rate limiting por tool MCP), además de lo de 2.1/2.2"
+  echo -e "               Context Mesh, Konnect Catalog, AI Registry · AI Cost Management y Token Vault (04/11/2026)"
+  echo -e " ${YELLOW}${BOLD}Preview${NC}       Headroom (tech preview) · Webhook Engine (private beta)"
+  echo -e " ${WHITE}${BOLD}Coming soon${NC}   Advanced AI Observability (trazas por sesión) · Agent & MCP Registry · AI Cost Opportunities"
   echo -e "               (*) custom policies: GA en el producto, beta en kongctl"
   pausa
 }

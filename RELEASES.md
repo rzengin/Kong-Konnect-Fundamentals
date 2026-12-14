@@ -41,3 +41,9 @@ Si hubo que corregir algo **durante** la entrega, commitear la corrección en `m
 | Tag | Cliente | Fechas | Repositorio | Notas |
 |-----|---------|--------|-------------|-------|
 | `v2026-09-stp` | STP | 2026-09-03 / 2026-09-04 | [`rzengin/Kong-Training-STP`](https://github.com/rzengin/Kong-Training-STP/releases/tag/v2026-09-stp) (anterior, privado) | Días 1–2. Commit `8620e6f`. El historial de ese repositorio no se migró a este (contenía secretos y datos de asistentes). |
+
+## Actualizaciones del material
+
+| Fecha | Cambio |
+|-------|--------|
+| 2026-12-14 | Actualización por novedades de producto: Kong Gateway fijado en 3.16.0.5 (antes `:latest`, documentado como 3.15), AI Gateway 2.3.3 (antes 2.2.0, con CVEs corregidos en 2.2.1–2.2.3), decK ≥ 1.70, kongctl ≥ 1.22.0. Módulo IA 09 reescrito con estado al 14/12/2026. Secciones nuevas sobre AI Gateway 2.3 (Token Vault, políticas por principal, `access-policy-engine`, precios dinámicos, guardrails, OIDC para agentes) en los Módulos IA 00–03 y 06–08, novedades de Kong Gateway 3.16 en los Módulos 02 y 04, Dev Portal en el Módulo 03, Lab 12 renombrado (Kafka desde Kong Gateway, distinto de Kong Event Gateway), `http_5xx` en el Lab IA 01 y extensión opcional en el Lab IA 03. Los labs no se ejecutaron contra las versiones nuevas: correr `run_all_labs.sh` y `run_all_labs_dia4.sh` antes de la próxima entrega. |

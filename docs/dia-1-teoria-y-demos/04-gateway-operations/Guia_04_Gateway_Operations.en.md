@@ -116,6 +116,12 @@ flowchart LR
     Y_Combined -->|deck gateway sync| CP
 ```
 
+### New in 3.16: dynamic log levels on hybrid Data Planes
+
+Since Kong Gateway 3.16 you can temporarily raise the log level (for example to `debug`) of a hybrid-mode Data Plane **without restarting it**, with a time to live (TTL) after which it returns to its normal level on its own. It is documented for self-managed deployments and for Konnect ([Configuring logs](https://developer.konghq.com/gateway/logs/)). It helps to troubleshoot in production without leaving verbose logs behind, which can expose sensitive data.
+
+Course tool versions as of 2026-12-14: decK **1.70.x** and kongctl **1.32.x** (minimum required: decK 1.70 and kongctl 1.22.0).
+
 ---
 
 ## Reference Architecture

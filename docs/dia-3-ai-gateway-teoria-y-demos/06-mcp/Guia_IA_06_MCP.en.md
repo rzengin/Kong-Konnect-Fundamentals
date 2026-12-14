@@ -77,11 +77,63 @@ flowchart LR
 | **Context Mesh** (existing APIs → well-designed MCP servers, *code mode*) | GA | Complements the REST→MCP conversion we declare here in the AI Gateway |
 | **Konnect Catalog** (registry of models, APIs, MCP, events) | GA | Where the APIs published as tools are discovered |
 | **AI Registry** | GA (new) | Registry of AI assets in Konnect |
-| **Agent & MCP Registry** | Coming soon | — |
-| **Token Vault** (agents without long-lived credentials) | Coming soon | — |
+| **Agent & MCP Registry** | Coming soon (no status change as of 2026-12-14) | — |
+| **Token Vault** (agents without long-lived credentials) | Launched on November 4, 2026 (part of Kong Identity, runtime 2.3) | See 1.5 |
 
 !!! note "API catalog for IDEs (Konnect MCP Server behind the gateway)"
-    The Demo Track publishes the Konnect MCP Server with a `passthrough-listener` (gateway identity and ACLs, upstream credential in the vault). **Known limitation:** with kongctl < 1.22 the AI Gateway 2.2 API only accepts `upstream.auth` of type `aws`; injecting a *bearer token* towards the upstream is not supported yet, so that scenario returns `401` from the Konnect MCP. It is mentioned as roadmap, not demonstrated.
+    The Demo Track publishes the Konnect MCP Server with a `passthrough-listener` (gateway identity and ACLs, upstream credential in the vault). Up to AI Gateway 2.2, injecting a per-user *bearer token* towards the upstream was not supported, and that scenario returned `401` from the Konnect MCP. **With 2.3 and Token Vault** the `passthrough-listener` can resolve each user's upstream credential (see 1.5). The course explains it but does not demo it: it requires Kong Identity and an OAuth provider.
+
+### 1.5 What's new in AI Gateway 2.3: Token Vault and tool governance
+
+**Token Vault** (launched on November 4, 2026, part of Kong Identity) solves the agent-credential problem:
+
+1. The agent calls an MCP server behind the gateway. The gateway authenticates the caller (corporate IdP OIDC or Kong Identity) and resolves it to a *principal*.
+2. If that principal has no credential yet for the upstream provider (GitHub, Slack, Atlassian, Salesforce...), the gateway returns an enrollment link and the user completes the provider's OAuth consent.
+3. The gateway encrypts the token with a key that only the Data Planes hold and stores it in Kong Identity. Konnect stores the encrypted envelope but cannot open it.
+4. From then on, on every authorized call the gateway applies the policies, decrypts the credential in memory and injects it into the request. **The agent never sees the token**, and revoking a user's access is immediate because policy runs first.
+
+In the 2.3 runtime this is implemented by `ai-mcp-proxy` (the `auth.token_vault` block) and the `token-vault-callback-handler`, `token-vault-exchange` and `token-vault-credential-manager` plugins (a *self-service* console where each user connects or disconnects their accounts). In kongctl (≥ 1.22.0) it is declared like this (official example `docs/examples/declarative/ai-gateway/token-vault.yaml` in the kongctl repository):
+
+```yaml
+ai_gateways:
+  - ref: support
+    name: support
+    display_name: Support
+    min_runtime_version: "2.3"
+    datastores:
+      - ref: credential-store
+        name: credential-storage
+        display_name: Credential storage
+        type: token-vault
+        config:
+          directory: support-credentials
+          current_version: v1
+          keys:
+            - version: v1
+              key: !secret {source: !env TOKEN_VAULT_ENCRYPTION_KEY}
+    mcp_servers:
+      - ref: support-mcp
+        name: support-mcp
+        display_name: Support MCP
+        type: passthrough-listener
+        config:
+          url: https://mcp.example.com/mcp
+          route:
+            paths: [/support-mcp]
+        datastores:
+          - name: !ref credential-store#name
+        token_vault:
+          provider: upstream-credentials
+```
+
+Other 2.3 features for MCP:
+
+- **Conditional ACLs:** `allow_when` / `deny_when` CEL expressions in `default_acl` and in each tool's ACL (principal attributes, consumer groups, headers).
+- **Per-method and per-tool rate limiting** (`rate_limiting`, 1 s, 60 s, 1 h or 1 day windows) on `conversion-listener` and `passthrough-listener` listeners.
+- **OpenID Connect with *Protected Resource Metadata* (RFC 9728):** MCP clients discover the authorization server on their own.
+
+!!! warning "Outside the labs"
+    Token Vault needs Kong Identity, an IdP and OAuth apps at the upstream providers, so it is shown as concept and configuration, not as a lab. In a PoC with a bank, plan it with the identity team from the start.
 
 ---
 
@@ -206,7 +258,7 @@ claude mcp add --transport http banco http://localhost:8010/mcp/banco --header "
     - **Reusing the API investment:** the core already exposes governed REST APIs; turning them into tools is configuration, not a new project with its own security cycle.
     - **One corporate MCP per profile:** *bundling* prevents each agent from connecting to N servers with N credentials.
     - **Full auditability:** who (agent/consumer) executed which tool, with which arguments and when: evidence for operational risk and for the regulator.
-    - **Platform roadmap:** Konnect Catalog and Context Mesh (GA) to discover and design MCP servers; Agent & MCP Registry and Token Vault (coming soon) for the lifecycle of agents without long-lived credentials.
+    - **Platform roadmap:** Konnect Catalog and Context Mesh (GA) to discover and design MCP servers; Token Vault (launched in November 2026) so agents hold no long-lived credentials, and Agent & MCP Registry (coming soon) for their lifecycle.
 
 ---
 

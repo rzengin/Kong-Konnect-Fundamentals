@@ -67,8 +67,17 @@ policies:
       - {limit: 25, period: month, month_day: 1, tokens_count_strategy: cost}   # USD 25 por mês
 ```
 
-!!! note "Identity-aware AI policies"
-    O anúncio de imprensa da 2.2 menciona *policies* por *principal* do Kong Identity. O esquema expõe `principals` nas auth strategies, mas isso **não está verificado** no changelog: no curso usamos consumers e consumer groups.
+### 1.5 Novidade da 2.3: policies por *principal* do Kong Identity
+
+O AI Gateway 2.3 soma a identidade por **principal** (Kong Identity: usuários, agentes e grupos do IdP corporativo) à identidade por consumer:
+
+- `ai-rate-limiting-advanced`: novo tipo de match **`principal`** (por `id`, `display_name` ou um campo `metadata.<nome>`) e o campo **`custom_key`**, que pode ser calculado por requisição com uma expressão CEL (`expressions.custom_key`).
+- `rate-limiting-advanced`: `identifier: principal`, `counter_key` (`consumer.id`, `consumer.username` ou `consumer.custom_id`) e `missing_identifier_behavior` (por exemplo `ip`, o padrão, `reject` ou `skip`) para decidir o que fazer quando não é possível identificar quem chama.
+- Novo plugin **`access-policy-engine`**: aplica as políticas **Cedar** associadas ao principal autenticado (chamadas a modelos são avaliadas como `CallModel`; tools MCP como `CallTool` quando `enforce_mcp` está ativo). Falha fechado.
+- As condições de policy e as ACL com CEL podem usar `principal.groups` e `principal.type`.
+
+!!! note "Por que os labs continuam com consumers"
+    Essas funções exigem o Kong Identity configurado com o IdP do cliente; por isso os labs usam consumers e consumer groups. A mensagem para um banco: o mesmo gateway passa de "cota por API key" para "cota por funcionário ou por agente identificado no IdP corporativo" sem mudar as aplicações.
 
 ---
 

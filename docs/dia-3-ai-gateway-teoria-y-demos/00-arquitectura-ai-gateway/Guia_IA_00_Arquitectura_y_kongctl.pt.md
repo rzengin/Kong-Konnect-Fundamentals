@@ -7,6 +7,11 @@ Nos Dias 1 e 2 trabalhamos com o Kong Gateway "clássico": Gateway Services, Rou
     - **kongctl ≥ 1.22.0** — versões anteriores à 1.22.0 não conhecem as entidades da 2.3.
     - O Control Plane (AI Gateway no Konnect) e o Data Plane devem ter **exatamente** a mesma versão; se não coincidirem, o DP não recebe a configuração.
 
+!!! note "2.3 ou 2.2?"
+    A Kong mantém a linha **2.2** como *stable* (suporte até 30/03/2027 segundo a política de versões publicada) e a **2.3** como a mais recente. O curso usa a **2.3.3** porque os Módulos IA 01, 02, 06, 07 e 08 mostram novidades da 2.3. Se o cliente precisar ficar na 2.2, use a **2.2.3** (inclui as mesmas correções de segurança): exporte `KONG_DP_IMAGE=kong/kong-ai-gateway:2.2.3` e crie o gateway no Konnect com a versão 2.2. As seções "Novidades da 2.3" ficam então apenas como teoria.
+
+    Para clientes que não podem usar um Control Plane SaaS, o **Kong Operator 2.4** (24/11/2026) permite operar o AI Gateway *on-premises* no Kubernetes.
+
 ---
 
 ## 1. Por que um AI Gateway? (a história de um banco)

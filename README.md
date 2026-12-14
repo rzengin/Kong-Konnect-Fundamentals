@@ -16,8 +16,8 @@ Este repositorio contiene el material del **workshop Kong API Gateway & Konnect*
 👉 **Sitio publicado:** [https://rzengin.github.io/Kong-Konnect-Fundamentals/](https://rzengin.github.io/Kong-Konnect-Fundamentals/) (español, English, Português)
 
 - **Día 1 — Teoría y demos** (Devs, Ops y Sec): arquitectura Control Plane / Data Plane, Gateway Services y Routes, plugins, Developer Portal, operaciones con decK/Terraform, monitoreo, observabilidad con OpenTelemetry (OpenObserve + Arize Phoenix) y seguridad (Key Auth, ACL, OIDC, IP Restriction, OPA). Demos complementarias: integración ITSM, gestión de secretos y OWASP / WAF.
-- **Día 2 — Laboratorios**: setup local, routing declarativo, upstreams y health checks, Catalog APIs & OAS, transformaciones, ruteo inteligente, validación JSON, observabilidad, Zero Trust, OIDC & ACL, restricción de IPs, OPA y Event Gateway con Kafka.
-- **Día 3 — AI Gateway: teoría y demos** (Kong AI Gateway 2.3 sobre Konnect, gobernado con kongctl): arquitectura 2.x (Control Plane propio en Konnect, Data Plane `kong/kong-ai-gateway:2.3.3`, APIOps con kongctl); un endpoint OpenAI-compatible para modelos locales y comerciales, failover, passthrough, ACL por modelo, cuotas de tokens y presupuesto en USD; guardrails (regex y semánticos), PII, ruteo semántico, caché semántica, compresión y RAG gestionado; APIs REST como tools MCP con ACL por agente, A2A, observabilidad de IA (OpenObserve + Phoenix), FinOps y Metering & Billing; novedades del AI Summit 2026.
+- **Día 2 — Laboratorios**: setup local, routing declarativo, upstreams y health checks, Catalog APIs & OAS, transformaciones, ruteo inteligente, validación JSON, observabilidad, Zero Trust, OIDC & ACL, restricción de IPs, OPA y Kafka desde Kong Gateway (`kafka-upstream`).
+- **Día 3 — AI Gateway: teoría y demos** (Kong AI Gateway 2.3 sobre Konnect, gobernado con kongctl): arquitectura 2.x (Control Plane propio en Konnect, Data Plane `kong/kong-ai-gateway:2.3.3`, APIOps con kongctl); un endpoint OpenAI-compatible para modelos locales y comerciales, failover, passthrough, ACL por modelo, cuotas de tokens y presupuesto en USD; guardrails (regex y semánticos), PII, ruteo semántico, caché semántica, compresión y RAG gestionado; APIs REST como tools MCP con ACL por agente, A2A, observabilidad de IA (OpenObserve + Phoenix), FinOps y Metering & Billing; novedades de AI Gateway 2.3 (Token Vault, políticas por principal, precios dinámicos) y de AI Management en Konnect.
 - **Día 4 — AI Gateway: laboratorios** (cada participante construye su propio AI Gateway, sin claves de pago): setup (AI Gateway en Konnect + Data Plane 2.3 en Docker + Ollama con modelos open-weight pequeños en CPU), multi-LLM y failover, cuotas y presupuesto, guardrails, semántica y caché, RAG, MCP, A2A, observabilidad y un desafío final: asistente de crédito gobernado (banca).
 
 Todo el workshop usa un enfoque **GitOps** con gestión declarativa vía **decK** (Días 1–2) y **kongctl** (AI Gateway, Días 3–4), automatización con **Terraform** y backends simulados con Docker.
@@ -66,7 +66,7 @@ Kong-Konnect-Fundamentals/
 | Día | Mañana | Tarde |
 |-----|--------|-------|
 | **Día 1 — Teoría y demos** | Developer track: Módulos 00–03 (arquitectura, Konnect Gateway, plugins, Developer Portal) | Ops & Sec tracks: Módulos 04–07 (IaC, monitoring, observabilidad, securing API traffic) |
-| **Día 2 — Labs** | Labs de desarrollo 00–06 | Labs de operaciones y seguridad 07–11 (+ Lab 12 Event Gateway opcional) |
+| **Día 2 — Labs** | Labs de desarrollo 00–06 | Labs de operaciones y seguridad 07–11 (+ Lab 12 Kafka con `kafka-upstream`, opcional) |
 | **Día 3 — AI Gateway: teoría y demos** | Módulos IA 00–04 (arquitectura y kongctl, multi-LLM, gobierno y cuotas, guardrails y PII, semántica) | Módulos IA 05–09 (RAG, MCP, agentes y A2A, observabilidad y FinOps, novedades) + health check para el Día 4 |
 | **Día 4 — AI Gateway: labs** | Labs IA 00–05 (setup, multi-LLM, gobierno, guardrails, semántica y caché, RAG) | Labs IA 06–08 (MCP, A2A, observabilidad) + desafío opcional (asistente de crédito) |
 
@@ -85,7 +85,7 @@ La agenda detallada por horario está en la [portada del sitio](https://rzengin.
 | Dev | 50 min | [IA 06 — MCP (APIs como tools)](docs/dia-3-ai-gateway-teoria-y-demos/06-mcp/Guia_IA_06_MCP.md) |
 | Dev | 25 min | [IA 07 — Agentes y A2A](docs/dia-3-ai-gateway-teoria-y-demos/07-agentes-a2a/Guia_IA_07_Agentes_y_A2A.md) |
 | Ops | 45 min | [IA 08 — Observabilidad y FinOps de IA](docs/dia-3-ai-gateway-teoria-y-demos/08-observabilidad-finops/Guia_IA_08_Observabilidad_y_FinOps.md) |
-| Todos | 20 min | [IA 09 — Novedades AI Summit 2026](docs/dia-3-ai-gateway-teoria-y-demos/09-novedades-roadmap/Guia_IA_09_Novedades_AI_Summit_2026.md) |
+| Todos | 20 min | [IA 09 — Novedades AI Gateway 2.3 y roadmap](docs/dia-3-ai-gateway-teoria-y-demos/09-novedades-roadmap/Guia_IA_09_Novedades_AI_Summit_2026.md) |
 
 ### Día 4 — AI Gateway: labs (~6,3 h)
 
