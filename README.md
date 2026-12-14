@@ -16,9 +16,9 @@ Este repositorio contiene el material del **workshop Kong API Gateway & Konnect*
 👉 **Sitio publicado:** [https://rzengin.github.io/Kong-Konnect-Fundamentals/](https://rzengin.github.io/Kong-Konnect-Fundamentals/) (español, English, Português)
 
 - **Día 1 — Teoría y demos** (Devs, Ops y Sec): arquitectura Control Plane / Data Plane, Gateway Services y Routes, plugins, Developer Portal, operaciones con decK/Terraform, monitoreo, observabilidad con OpenTelemetry (OpenObserve + Arize Phoenix) y seguridad (Key Auth, ACL, OIDC, IP Restriction, OPA). Demos complementarias: integración ITSM, gestión de secretos y OWASP / WAF.
-- **Día 2 — Laboratorios**: setup local, routing declarativo, upstreams y health checks, Catalog APIs & OAS, transformaciones, ruteo inteligente, validación JSON, observabilidad, Zero Trust, OIDC & ACL, restricción de IPs, OPA y Event Gateway con Kafka.
-- **Día 3 — AI Gateway: teoría y demos** (Kong AI Gateway 2.2 sobre Konnect, gobernado con kongctl): arquitectura 2.x (Control Plane propio en Konnect, Data Plane `kong/kong-ai-gateway:2.2.0`, APIOps con kongctl); un endpoint OpenAI-compatible para modelos locales y comerciales, failover, passthrough, ACL por modelo, cuotas de tokens y presupuesto en USD; guardrails (regex y semánticos), PII, ruteo semántico, caché semántica, compresión y RAG gestionado; APIs REST como tools MCP con ACL por agente, A2A, observabilidad de IA (OpenObserve + Phoenix), FinOps y Metering & Billing; novedades del AI Summit 2026.
-- **Día 4 — AI Gateway: laboratorios** (cada participante construye su propio AI Gateway, sin claves de pago): setup (AI Gateway en Konnect + Data Plane 2.2 en Docker + Ollama con modelos open-weight pequeños en CPU), multi-LLM y failover, cuotas y presupuesto, guardrails, semántica y caché, RAG, MCP, A2A, observabilidad y un desafío final: asistente de crédito gobernado (banca).
+- **Día 2 — Laboratorios**: setup local, routing declarativo, upstreams y health checks, Catalog APIs & OAS, transformaciones, ruteo inteligente, validación JSON, observabilidad, Zero Trust, OIDC & ACL, restricción de IPs, OPA y Kafka desde Kong Gateway (`kafka-upstream`).
+- **Día 3 — AI Gateway: teoría y demos** (Kong AI Gateway 2.3 sobre Konnect, gobernado con kongctl): arquitectura 2.x (Control Plane propio en Konnect, Data Plane `kong/kong-ai-gateway:2.3.3`, APIOps con kongctl); un endpoint OpenAI-compatible para modelos locales y comerciales, failover, passthrough, ACL por modelo, cuotas de tokens y presupuesto en USD; guardrails (regex y semánticos), PII, ruteo semántico, caché semántica, compresión y RAG gestionado; APIs REST como tools MCP con ACL por agente, A2A, observabilidad de IA (OpenObserve + Phoenix), FinOps y Metering & Billing; novedades de AI Gateway 2.3 (Token Vault, políticas por principal, precios dinámicos) y de AI Management en Konnect.
+- **Día 4 — AI Gateway: laboratorios** (cada participante construye su propio AI Gateway, sin claves de pago): setup (AI Gateway en Konnect + Data Plane 2.3 en Docker + Ollama con modelos open-weight pequeños en CPU), multi-LLM y failover, cuotas y presupuesto, guardrails, semántica y caché, RAG, MCP, A2A, observabilidad y un desafío final: asistente de crédito gobernado (banca).
 
 Todo el workshop usa un enfoque **GitOps** con gestión declarativa vía **decK** (Días 1–2) y **kongctl** (AI Gateway, Días 3–4), automatización con **Terraform** y backends simulados con Docker.
 
@@ -66,7 +66,7 @@ Kong-Konnect-Fundamentals/
 | Día | Mañana | Tarde |
 |-----|--------|-------|
 | **Día 1 — Teoría y demos** | Developer track: Módulos 00–03 (arquitectura, Konnect Gateway, plugins, Developer Portal) | Ops & Sec tracks: Módulos 04–07 (IaC, monitoring, observabilidad, securing API traffic) |
-| **Día 2 — Labs** | Labs de desarrollo 00–06 | Labs de operaciones y seguridad 07–11 (+ Lab 12 Event Gateway opcional) |
+| **Día 2 — Labs** | Labs de desarrollo 00–06 | Labs de operaciones y seguridad 07–11 (+ Lab 12 Kafka con `kafka-upstream`, opcional) |
 | **Día 3 — AI Gateway: teoría y demos** | Módulos IA 00–04 (arquitectura y kongctl, multi-LLM, gobierno y cuotas, guardrails y PII, semántica) | Módulos IA 05–09 (RAG, MCP, agentes y A2A, observabilidad y FinOps, novedades) + health check para el Día 4 |
 | **Día 4 — AI Gateway: labs** | Labs IA 00–05 (setup, multi-LLM, gobierno, guardrails, semántica y caché, RAG) | Labs IA 06–08 (MCP, A2A, observabilidad) + desafío opcional (asistente de crédito) |
 
@@ -85,13 +85,13 @@ La agenda detallada por horario está en la [portada del sitio](https://rzengin.
 | Dev | 50 min | [IA 06 — MCP (APIs como tools)](docs/dia-3-ai-gateway-teoria-y-demos/06-mcp/Guia_IA_06_MCP.md) |
 | Dev | 25 min | [IA 07 — Agentes y A2A](docs/dia-3-ai-gateway-teoria-y-demos/07-agentes-a2a/Guia_IA_07_Agentes_y_A2A.md) |
 | Ops | 45 min | [IA 08 — Observabilidad y FinOps de IA](docs/dia-3-ai-gateway-teoria-y-demos/08-observabilidad-finops/Guia_IA_08_Observabilidad_y_FinOps.md) |
-| Todos | 20 min | [IA 09 — Novedades AI Summit 2026](docs/dia-3-ai-gateway-teoria-y-demos/09-novedades-roadmap/Guia_IA_09_Novedades_AI_Summit_2026.md) |
+| Todos | 20 min | [IA 09 — Novedades AI Gateway 2.3 y roadmap](docs/dia-3-ai-gateway-teoria-y-demos/09-novedades-roadmap/Guia_IA_09_Novedades_AI_Summit_2026.md) |
 
 ### Día 4 — AI Gateway: labs (~6,3 h)
 
 | Bloque | Duración | Laboratorio |
 |--------|----------|-------------|
-| Todos | 45 min | [Lab IA 00 — Setup del AI Gateway (Konnect + DP 2.2 + Ollama)](docs/dia-4-ai-gateway-labs/Lab_IA_00_Setup.md) |
+| Todos | 45 min | [Lab IA 00 — Setup del AI Gateway (Konnect + DP 2.3 + Ollama)](docs/dia-4-ai-gateway-labs/Lab_IA_00_Setup.md) |
 | Dev | 35 min | [Lab IA 01 — Multi-LLM, failover y passthrough](docs/dia-4-ai-gateway-labs/Lab_IA_01_Multi_LLM_Failover.md) |
 | Sec | 40 min | [Lab IA 02 — Gobierno: ACL, cuotas y presupuesto](docs/dia-4-ai-gateway-labs/Lab_IA_02_Gobierno_Cuotas.md) |
 | Sec | 35 min | [Lab IA 03 — Guardrails](docs/dia-4-ai-gateway-labs/Lab_IA_03_Guardrails.md) |
@@ -156,14 +156,14 @@ Al terminar cada entrega, crear el tag `vAAAA-MM-<cliente>` según [RELEASES.md]
 
 `run_all_demos.sh` y `run_all_labs.sh` recorren las demos del Día 1 y los labs del Día 2 contra un Control Plane real (requieren `KONNECT_TOKEN` y `DEMO_PREFIX`).
 
-`run_all_demos_dia3.sh` y `run_all_labs_dia4.sh` hacen lo mismo con el AI Gateway de los Días 3–4. Requieren `KONNECT_TOKEN`, `DEMO_PREFIX`, el AI Gateway `<DEMO_PREFIX>-ai-gw` (versión 2.2) creado en Konnect y kongctl ≥ 1.20.1:
+`run_all_demos_dia3.sh` y `run_all_labs_dia4.sh` hacen lo mismo con el AI Gateway de los Días 3–4. Requieren `KONNECT_TOKEN`, `DEMO_PREFIX`, el AI Gateway `<DEMO_PREFIX>-ai-gw` (versión 2.3) creado en Konnect y kongctl ≥ 1.22.0:
 
 ```bash
 ./run_all_demos_dia3.sh --auto               # ensayo de las demos del Día 3 (instructor)
 ./run_all_labs_dia4.sh --auto --solucion     # labs del Día 4 aplicando las soluciones
 ```
 
-Preparación del instructor para los Días 3–4: crear `instructor-ai-gw` (y, opcionalmente, `<prefijo>-ai-gw` para cada participante) antes del Día 3; en aulas con poco ancho de banda, pre-descargar `kong/kong-ai-gateway:2.2.0`, `ollama/ollama`, `redis/redis-stack-server`, `wiremock/wiremock:3.5.4` y los modelos (`llama3.2:1b`, `qwen3:0.6b`, `nomic-embed-text`). Limpieza al final: cada participante ejecuta `workshop-assets/dia-4/scripts/aplicar.sh 00` y `workshop-assets/dia-4/scripts/teardown.sh --all`, y se borran los AI Gateways de los participantes en Konnect. Si se distribuye `kong-workshop-assets.zip` (Lab 00 del Día 2), incluir `workshop-assets/dia-3/`, `workshop-assets/dia-4/` y los dos `run_all_*_dia*.sh`.
+Preparación del instructor para los Días 3–4: crear `instructor-ai-gw` (y, opcionalmente, `<prefijo>-ai-gw` para cada participante) antes del Día 3; en aulas con poco ancho de banda, pre-descargar `kong/kong-ai-gateway:2.3.3`, `ollama/ollama`, `redis/redis-stack-server`, `wiremock/wiremock:3.5.4` y los modelos (`llama3.2:1b`, `qwen3:0.6b`, `nomic-embed-text`). Limpieza al final: cada participante ejecuta `workshop-assets/dia-4/scripts/aplicar.sh 00` y `workshop-assets/dia-4/scripts/teardown.sh --all`, y se borran los AI Gateways de los participantes en Konnect. Si se distribuye `kong-workshop-assets.zip` (Lab 00 del Día 2), incluir `workshop-assets/dia-3/`, `workshop-assets/dia-4/` y los dos `run_all_*_dia*.sh`.
 
 ---
 
@@ -219,14 +219,14 @@ Revisar siempre el resultado (bloques de código, rutas, encabezados) antes de c
 
 | Herramienta | Versión | Uso |
 |-------------|---------|-----|
-| Kong Gateway Enterprise | 3.15.x | API Gateway (Data Plane) |
+| Kong Gateway Enterprise | 3.16.x (`kong/kong-gateway:3.16.0.5`) | API Gateway (Data Plane) |
 | Kong Konnect | SaaS | Control Plane en la nube |
-| Kong AI Gateway (Data Plane) | 2.2.0 (`kong/kong-ai-gateway:2.2.0`) | AI Gateway (Días 3–4) |
-| kongctl | ≥ 1.20.1 | Configuración declarativa del AI Gateway |
+| Kong AI Gateway (Data Plane) | 2.3.3 (`kong/kong-ai-gateway:2.3.3`) | AI Gateway (Días 3–4) |
+| kongctl | ≥ 1.22.0 | Configuración declarativa del AI Gateway |
 | Ollama | latest | LLMs open-weight locales (`llama3.2:1b`, `qwen3:0.6b`, `nomic-embed-text`) |
 | Redis Stack | latest | Vectores (semántica, caché, RAG) y contadores de cuotas |
 | WireMock | 3.5.4 | Core bancario REST (→ MCP), agentes A2A, proveedor caído |
-| decK | 1.65+ | Gestión declarativa (GitOps) |
+| decK | 1.70+ | Gestión declarativa (GitOps) |
 | Terraform | 1.5+ | IaC para Control Planes y Teams |
 | OpenTelemetry Collector (contrib) | 0.161.0 | Recepción OTLP y reparto de telemetría |
 | OpenObserve | v1.0.4 | Observabilidad (trazas, métricas, logs, dashboards) |

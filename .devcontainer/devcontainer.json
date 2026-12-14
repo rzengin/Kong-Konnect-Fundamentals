@@ -1,6 +1,6 @@
 {
     // Entorno del asistente para GitHub Codespaces / Dev Containers (camino A recomendado).
-    // Incluye Docker (docker-in-docker), decK, kongctl (>= 1.20.1, Días 3-4), inso, Terraform, Node.js, Python y jq.
+    // Incluye Docker (docker-in-docker), decK, kongctl (>= 1.22.0, Días 3-4), inso, Terraform, Node.js, Python y jq.
     // Las herramientas CLI las instala el mismo script que se usa en una instalación local.
     "name": "Kong Konnect Fundamentals",
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
@@ -11,7 +11,7 @@
         }
     },
     // Kong DP + OIDC/OPA/Kafka + stack de observabilidad (~1.2 GB) necesitan memoria, y el
-    // Día 4 (AI Gateway DP 2.2 + Redis + WireMock + Ollama con ~2.1 GB de modelos) no entra en
+    // Día 4 (AI Gateway DP 2.3 + Redis + WireMock + Ollama con ~2.1 GB de modelos) no entra en
     // la máquina de 2 núcleos / 8 GB: se exige la de 4 núcleos / 16 GB (32 GB de disco).
     "hostRequirements": {
         "cpus": 4,

@@ -35,20 +35,20 @@ Nosso trabalho durante o workshop será expor, proteger e gerenciar o tráfego p
 - **Configuração e Roteamento**: Inicialização do ambiente local e implantação declarativa de rotas.
 - **Plugins e Portais**: Transformações de payload, roteamento inteligente e publicação de catálogos OAS.
 - **Operações e Segurança**: Implantação de observabilidade local (OTel Collector + OpenObserve + Phoenix), aplicação Key Auth, restrição de IP e OIDC.
-- **Event Gateway**: Integração assíncrona enviando mensagens para tópicos Kafka (Event-Driven Architecture).
+- **Kafka a partir do Kong Gateway** (`kafka-upstream`): integração assíncrona enviando mensagens para tópicos Kafka (Event-Driven Architecture).
 
 ### Dia 3: AI Gateway — Teoria e Demonstrações
-**Kong AI Gateway 2.2 no Konnect, governado com kongctl**
+**Kong AI Gateway 2.3 no Konnect, governado com kongctl**
 
-- **Arquitetura 2.x**: Control Plane próprio no Konnect (modelos, provedores, policies, MCP, agentes), Data Plane `kong/kong-ai-gateway:2.2.0` e APIOps com kongctl.
+- **Arquitetura 2.x**: Control Plane próprio no Konnect (modelos, provedores, policies, MCP, agentes), Data Plane `kong/kong-ai-gateway:2.3.3` e APIOps com kongctl.
 - **Acesso e governança**: um endpoint compatível com OpenAI para modelos locais e comerciais, failover, passthrough, ACL por modelo, cotas de tokens e orçamento em USD.
 - **Segurança e otimização**: guardrails (regex e semânticos), PII, roteamento semântico, cache semântico, compressão e RAG gerenciado.
-- **Agentes**: APIs REST como tools MCP com ACL por agente, A2A, observabilidade de IA (OpenObserve + Phoenix), FinOps e Metering & Billing; novidades do AI Summit 2026.
+- **Agentes**: APIs REST como tools MCP com ACL por agente, A2A, observabilidade de IA (OpenObserve + Phoenix), FinOps e Metering & Billing; novidades do AI Gateway 2.3 (Token Vault, policies por principal, preços dinâmicos) e do AI Management no Konnect.
 
 ### Dia 4: AI Gateway — Laboratórios práticos
 **Cada participante constrói o seu próprio AI Gateway, sem chaves pagas**
 
-- **Setup**: AI Gateway no Konnect + Data Plane 2.2 no Docker + Ollama com modelos open-weight pequenos (CPU).
+- **Setup**: AI Gateway no Konnect + Data Plane 2.3 no Docker + Ollama com modelos open-weight pequenos (CPU).
 - **Labs**: multi-LLM e failover, cotas e orçamento, guardrails, semântica e cache, RAG, MCP, A2A, observabilidade.
 - **Desafio final**: assistente de crédito governado (bancário).
 
@@ -108,13 +108,13 @@ O workshop está planejado em quatro dias estruturados: os Dias 1 e 2 das **08h0
 | **14h25 - 14h50** | Tarde (Dev) | Módulo IA 07: Agentes e A2A |
 | **14h50 - 15h05** | - | *Coffee Break* |
 | **15h05 - 15h50** | Tarde (Ops) | Módulo IA 08: Observabilidade e FinOps de IA, Metering & Billing |
-| **15h50 - 16h10** | Tarde (Todos) | Módulo IA 09: Novidades do AI Summit 2026 e roadmap |
-| **16h10 - 16h30** | Tarde (Todos) | **Health Check dos ambientes** para o Dia 4 (kongctl ≥ 1.20.1, Docker, download dos modelos) |
+| **15h50 - 16h10** | Tarde (Todos) | Módulo IA 09: Novidades do AI Gateway 2.3 e roadmap |
+| **16h10 - 16h30** | Tarde (Todos) | **Health Check dos ambientes** para o Dia 4 (kongctl ≥ 1.22.0, Docker, download dos modelos) |
 
 ### Dia 4: AI Gateway — Laboratórios práticos
 | Cronograma | Bloco | Laboratório |
 |--------|--------|-------------|
-| **08h00 - 08h45** | Manhã (Todos) | **Lab IA 00:** Setup do AI Gateway (Konnect + DP 2.2 + Ollama) |
+| **08h00 - 08h45** | Manhã (Todos) | **Lab IA 00:** Setup do AI Gateway (Konnect + DP 2.3 + Ollama) |
 | **08h45 - 09h20** | Manhã (Dev) | **Lab IA 01:** Multi-LLM, failover e passthrough |
 | **09h20 - 10h00** | Manhã (Sec) | **Lab IA 02:** Governança: ACL, cotas e orçamento |
 | **10h00 - 10h15** | - | *Coffee Break* |
@@ -130,4 +130,4 @@ O workshop está planejado em quatro dias estruturados: os Dias 1 e 2 das **08h0
 | **15h50 - 16h15** | Tarde (Todos) | Encerramento do curso, limpeza dos ambientes (`aplicar.sh 00`, `teardown.sh --all`) e próximos passos |
 
 !!! note "Conteúdo opcional"
-    As demos complementares do Dia 1 (ITSM, Segredos, OWASP / WAF) e o Lab 12 (Event Gateway com Kafka) não fazem parte da agenda base: são programados conforme o tempo disponível e o perfil do público.
+    As demos complementares do Dia 1 (ITSM, Segredos, OWASP / WAF) e o Lab 12 (Kafka a partir do Kong Gateway) não fazem parte da agenda base: são programados conforme o tempo disponível e o perfil do público.

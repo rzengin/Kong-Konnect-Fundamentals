@@ -61,9 +61,9 @@ consumir instalando ferramentas básicas ou resolvendo falhas de rede.
 | Git | Cliente Git instalado (v2.20+) | Clone ou receba o repositório de ativos do workshop. |
 | curl | curl CLI disponível (v7.0+) | Teste APIs, Konnect, simulações e endpoints locais. |
 | jq | Processador JSON de linha de comando (v1.6+) | Leia respostas JSON de APIs e scripts. |
-| decK | decK CLI (v1.65+) ou versão indicada pelo instrutor | Sincronize serviços, rotas, plugins e consumidores com o Konnect. |
-| kongctl | kongctl CLI (v1.20.1+) | Dias 3–4: configuração declarativa do AI Gateway no Konnect (ver [seção 8](#8-dias-3-e-4-ai-gateway-requisitos-adicionais)). |
-| Insomnia | Aplicativo de desktop Insomnia (v8.0+) | Importe coleções, OpenAPI e execute testes manuais ou Runner. |
+| decK | decK CLI (v1.70+) ou versão indicada pelo instrutor | Sincronize serviços, rotas, plugins e consumidores com o Konnect. |
+| kongctl | kongctl CLI (v1.22.0+) | Dias 3–4: configuração declarativa do AI Gateway no Konnect (ver [seção 8](#8-dias-3-e-4-ai-gateway-requisitos-adicionais)). |
+| Insomnia | Aplicativo de desktop Insomnia (v8.0+; recomendado 13.5+, que mostra os plugins do Konnect por rota e integra o Konnect Debugger) | Importe coleções, OpenAPI e execute testes manuais ou Runner. |
 | Terraform | Terraform CLI (v1.5+), necessária para exercícios APIOps/Portal/Catalog | Gerencie os recursos da plataforma quando o laboratório os incluir. |
 | Node.js/npm/inso | Node.js LTS (v18+) e, se aplicável, Insomnia CLI | Execute testes através do terminal com utilitários inso e de suporte. |
 | Editor | VS Code ou outro editor de texto | Edite YAML, OpenAPI, .env e scripts. |
@@ -326,7 +326,7 @@ variáveis alternativas do instrutor.
 |------------|----------------|------|
 | 8.000 | Proxy Kong | Entrada principal para testar APIs expostas pelo Kong. |
 | 8010 | Segundo Data Plane opcional / Proxy do AI Gateway | Dia 2: exercício de clustering/escalabilidade. Dias 3–4: proxy do AI Gateway (`AIGW_PROXY_PORT` se ambos coincidirem). |
-| 8110 | Status do Data Plane do AI Gateway | Health check do Data Plane 2.2 (Dias 3–4). |
+| 8110 | Status do Data Plane do AI Gateway | Health check do Data Plane 2.3 (Dias 3–4). |
 | 8089 | WireMock (AI Gateway) | Core bancário REST (→ MCP), agentes A2A e provedor fora do ar (Dias 3–4). |
 | 8080 | Simulação de prisma | Simulação de API baseada em OpenAPI. |
 | 9081 | back-end httpbin | Eco de backend para validar cabeçalhos, corpos e transformações. |
@@ -399,16 +399,16 @@ curl -i http://localhost:8000/qualquer-rota
 
 # 8. Dias 3 e 4 — AI Gateway (requisitos adicionais)
 
-Os Dias 3 e 4 usam o **Kong AI Gateway 2.2** (Control Plane no Konnect + Data Plane `kong/kong-ai-gateway:2.2.0` no Docker) junto com Redis Stack, WireMock e **Ollama** com modelos open-weight pequenos (CPU, sem chaves pagas). Além do que foi descrito acima, cada participante precisa de:
+Os Dias 3 e 4 usam o **Kong AI Gateway 2.3** (Control Plane no Konnect + Data Plane `kong/kong-ai-gateway:2.3.3` no Docker) junto com Redis Stack, WireMock e **Ollama** com modelos open-weight pequenos (CPU, sem chaves pagas). Além do que foi descrito acima, cada participante precisa de:
 
 | **Requisito** | **Detalhe** | **Validação** |
 |---|---|---|
-| kongctl | **v1.20.1 ou superior** (a 1.16 não conhece as entidades do AI Gateway 2.1/2.2). Binários na release [v1.20.1](https://github.com/Kong/kongctl/releases/tag/v1.20.1); o `install_prereqs.sh` o instala ou atualiza. | `kongctl version` |
+| kongctl | **v1.22.0 ou superior** (versões anteriores à 1.22.0 não conhecem as entidades do AI Gateway 2.3). Binários na release [v1.32.0](https://github.com/Kong/kongctl/releases/tag/v1.32.0); o `install_prereqs.sh` o instala ou atualiza. | `kongctl version` |
 | Docker | Pelo menos **8 GB de RAM** alocados ao Docker (10–12 GB se também subir a stack de observabilidade do Lab IA 08). | `docker info` |
 | Disco | **~6 GB livres**: imagem do Data Plane, Redis Stack, WireMock, Ollama e ~2,1 GB de modelos (`llama3.2:1b`, `qwen3:0.6b`, `nomic-embed-text`). | `docker system df` |
 | jq, curl, openssl, python3 | As mesmas dos Dias 1–2 (confirmar `jq`). | `jq --version && python3 --version` |
 | Portas livres | `8010` (proxy do AI Gateway), `8110` (status do Data Plane), `8089` (WireMock). Configuráveis com `AIGW_PROXY_PORT`, `AIGW_STATUS_PORT` e `AIGW_WIREMOCK_PORT`. | Ver [seção 5.1](#51-portas-locais-que-devem-estar-livres) |
-| Konnect | Permissão para criar um **AI Gateway** (versão 2.2) na organização do curso; o PAT do participante deve poder administrá-lo. | Lab IA 00 |
+| Konnect | Permissão para criar um **AI Gateway** (versão 2.3) na organização do curso; o PAT do participante deve poder administrá-lo. | Lab IA 00 |
 | Rede | Saída HTTPS para `registry.ollama.ai` / `ollama.com` (modelos), `github.com` (kongctl) e `ghcr.io`. | Ver [Requisitos de Rede](Requerimientos_Red_Workshop.md) |
 
 !!! warning "Codespaces: máquina de 4 núcleos / 16 GB"
@@ -418,7 +418,7 @@ Validação prévia (também feita no Health Check do final do Dia 3):
 
 ```bash
 kongctl version
-docker pull kong/kong-ai-gateway:2.2.0
+docker pull kong/kong-ai-gateway:2.3.3
 docker pull ollama/ollama:latest
 ```
 

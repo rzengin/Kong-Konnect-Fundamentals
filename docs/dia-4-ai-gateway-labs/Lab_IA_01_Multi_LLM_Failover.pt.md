@@ -129,6 +129,9 @@ curl -s -D - http://localhost:8010/v1/chat/completions \
 
 **Resultado esperado:** `HTTP/1.1 200 OK` e `x-kong-llm-model: ollama/llama3.2:1b` (o target de contingência).
 
+!!! info "AI Gateway 2.3"
+    `chat-resiliente` usa `failover_criteria: [error, timeout, http_5xx]`. `http_5xx` (novo na 2.3) cobre qualquer resposta 5xx, incluindo 501 ou 522, que antes precisavam ser listadas uma a uma ou não eram tentadas novamente.
+
 ## Passo 6: Passthrough (API nativa do Ollama)
 
 ```bash

@@ -35,7 +35,7 @@ plugins:
             DEV (50 min) IA 06 MCP (APIs como tools): DEV (50 min) IA 06 MCP (APIs como tools)
             DEV (25 min) IA 07 Agentes y A2A: DEV (25 min) IA 07 Agentes e A2A
             OPS (45 min) IA 08 Observabilidad y FinOps de IA: OPS (45 min) IA 08 Observabilidade e FinOps de IA
-            DEV (20 min) IA 09 Novedades AI Summit 2026: DEV (20 min) IA 09 Novidades AI Summit 2026
+            DEV (20 min) IA 09 Novedades AI Gateway 2.3 y roadmap: DEV (20 min) IA 09 Novidades do AI Gateway 2.3 e roadmap
             DEV (45 min) Lab IA Setup AI Gateway: DEV (45 min) Lab IA Setup do AI Gateway
             DEV (35 min) Lab IA Multi-LLM y Failover: DEV (35 min) Lab IA Multi-LLM e Failover
             SEC (40 min) Lab IA Gobierno y Cuotas: SEC (40 min) Lab IA Governança e Cotas
@@ -70,7 +70,7 @@ plugins:
             DEV (50 min) IA 06 MCP (APIs como tools): DEV (50 min) AI 06 MCP (APIs as tools)
             DEV (25 min) IA 07 Agentes y A2A: DEV (25 min) AI 07 Agents and A2A
             OPS (45 min) IA 08 Observabilidad y FinOps de IA: OPS (45 min) AI 08 AI Observability and FinOps
-            DEV (20 min) IA 09 Novedades AI Summit 2026: DEV (20 min) AI 09 AI Summit 2026 Announcements
+            DEV (20 min) IA 09 Novedades AI Gateway 2.3 y roadmap: DEV (20 min) AI 09 What's new in AI Gateway 2.3 and roadmap
             DEV (45 min) Lab IA Setup AI Gateway: DEV (45 min) AI Lab AI Gateway Setup
             DEV (35 min) Lab IA Multi-LLM y Failover: DEV (35 min) AI Lab Multi-LLM and Failover
             SEC (40 min) Lab IA Gobierno y Cuotas: SEC (40 min) AI Lab Governance and Quotas
@@ -151,7 +151,7 @@ nav:
     - SEC (45 min) Lab OIDC & ACL: dia-2-labs/Lab_10_Autenticacion_Avanzada.md
     - SEC (15 min) Lab Restricción de IPs: dia-2-labs/Lab_09_IP_Restriction.md
     - SEC (30 min) Lab OPA Authorization: dia-2-labs/Lab_11_OPA.md
-    - DEV (20 min) Lab Event Gateway (Kafka): dia-2-labs/Lab_12_Event_Gateway_Kafka.md
+    - DEV (20 min) Lab Kafka con Kong Gateway: dia-2-labs/Lab_12_Event_Gateway_Kafka.md
   - Día 3 - AI Gateway (Teoría y Demos):
     - DEV (45 min) IA 00 Arquitectura AI Gateway 2.x y kongctl: dia-3-ai-gateway-teoria-y-demos/00-arquitectura-ai-gateway/Guia_IA_00_Arquitectura_y_kongctl.md
     - DEV (45 min) IA 01 Un endpoint, muchos LLMs: dia-3-ai-gateway-teoria-y-demos/01-multi-llm/Guia_IA_01_Un_Endpoint_Muchos_LLMs.md
@@ -162,7 +162,7 @@ nav:
     - DEV (50 min) IA 06 MCP (APIs como tools): dia-3-ai-gateway-teoria-y-demos/06-mcp/Guia_IA_06_MCP.md
     - DEV (25 min) IA 07 Agentes y A2A: dia-3-ai-gateway-teoria-y-demos/07-agentes-a2a/Guia_IA_07_Agentes_y_A2A.md
     - OPS (45 min) IA 08 Observabilidad y FinOps de IA: dia-3-ai-gateway-teoria-y-demos/08-observabilidad-finops/Guia_IA_08_Observabilidad_y_FinOps.md
-    - DEV (20 min) IA 09 Novedades AI Summit 2026: dia-3-ai-gateway-teoria-y-demos/09-novedades-roadmap/Guia_IA_09_Novedades_AI_Summit_2026.md
+    - DEV (20 min) IA 09 Novedades AI Gateway 2.3 y roadmap: dia-3-ai-gateway-teoria-y-demos/09-novedades-roadmap/Guia_IA_09_Novedades_AI_Summit_2026.md
   - Día 4 - AI Gateway (Labs):
     - DEV (45 min) Lab IA Setup AI Gateway: dia-4-ai-gateway-labs/Lab_IA_00_Setup.md
     - DEV (35 min) Lab IA Multi-LLM y Failover: dia-4-ai-gateway-labs/Lab_IA_01_Multi_LLM_Failover.md

@@ -124,6 +124,13 @@ Through the Portal and the integrated Catalog, **Application Registration (Self-
 
 -   **Interactive Documentation**: Within the portal, the OAS schemas from the catalog are rendered, providing an interactive console ("Try it out") that generates ready-to-use code snippets and allows launching test requests directly from the browser.
 
+### New (November 17, 2026): themes, layouts and navigation
+
+The Konnect Dev Portal adds **themes** (`theme.name`: `mesa`, `grove`, `pebble` or `ocean`, plus `theme.border_radius`), **five page layouts** each page picks with a front matter property, and **configurable navigation** for the whole portal (sidebar groups and items). Everything is optional: pages built from components and snippets keep working. In Demo 7, show the theme change before editing pages by hand.
+
+!!! warning "Check before teaching"
+    The customization UI changed with this release: verify that the steps and menu names in Demo 7 match what Konnect shows.
+
 ---
 
 ## Demonstration Sequence

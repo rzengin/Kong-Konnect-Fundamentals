@@ -1,6 +1,6 @@
-# AI Lab 00: AI Gateway 2.2 Setup (Konnect + local Data Plane + Ollama)
+# AI Lab 00: AI Gateway 2.3 Setup (Konnect + local Data Plane + Ollama)
 
-In this lab you will create **your own AI Gateway** in Konnect, bring up the **Data Plane 2.2** in Docker together with Redis, WireMock and **Ollama** (small open-weight models, running on CPU), and apply the base configuration with **kongctl**. When you finish, you will have a governed OpenAI-compatible endpoint at `http://localhost:8010`.
+In this lab you will create **your own AI Gateway** in Konnect, bring up the **Data Plane 2.3** in Docker together with Redis, WireMock and **Ollama** (small open-weight models, running on CPU), and apply the base configuration with **kongctl**. When you finish, you will have a governed OpenAI-compatible endpoint at `http://localhost:8010`.
 
 !!! success "No paid keys needed"
     All Day 4 labs use **local** models served by Ollama: `llama3.2:1b` (~1.3 GB), `qwen3:0.6b` (~0.5 GB) and `nomic-embed-text` (~0.3 GB) for embeddings. They run on a laptop or a Codespace **without a GPU**. They are small models: they answer in seconds and their quality is limited, but the governance the gateway applies is identical to that of a commercial model.
@@ -14,7 +14,7 @@ flowchart LR
   classDef client_style fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#0f172a,rx:20,ry:20;
 
   subgraph Konnect ["KONG KONNECT (SaaS)"]
-    AIGW["AI Gateway 2.2<br/>TUPREFIJO-ai-gw"]:::inner_cp
+    AIGW["AI Gateway 2.3<br/>TUPREFIJO-ai-gw"]:::inner_cp
   end
   Konnect:::cp_style
 
@@ -22,7 +22,7 @@ flowchart LR
   Curl(["curl / OpenAI SDK<br/>apikey header"]):::client_style
 
   subgraph Local ["YOUR MACHINE / CODESPACE (Docker, aigw-lab network)"]
-    DP["aigw-lab-dp<br/>kong/kong-ai-gateway:2.2.0<br/>:8010 proxy · :8110 status"]:::inner_dp
+    DP["aigw-lab-dp<br/>kong/kong-ai-gateway:2.3.3<br/>:8010 proxy · :8110 status"]:::inner_dp
     R[("aigw-lab-redis<br/>Redis Stack")]:::inner_dp
     W["aigw-lab-wiremock :8089<br/>core banking · A2A agents"]:::inner_dp
     O["aigw-lab-ollama<br/>llama3.2:1b · qwen3:0.6b<br/>nomic-embed-text"]:::inner_dp
@@ -39,9 +39,9 @@ flowchart LR
 
 ## Objectives
 
-- Create the AI Gateway `TUPREFIJO-ai-gw` (version 2.2) in Konnect.
-- Install/validate **kongctl ≥ 1.20.1**.
-- Bring up the Data Plane 2.2 and the supporting services with a single script.
+- Create the AI Gateway `TUPREFIJO-ai-gw` (version 2.3) in Konnect.
+- Install/validate **kongctl ≥ 1.22.0**.
+- Bring up the Data Plane 2.3 and the supporting services with a single script.
 - Download the open-weight models and load the RAG knowledge base.
 - Apply the base configuration (Ollama provider + identity) with kongctl and validate it.
 
@@ -52,12 +52,12 @@ flowchart LR
 | Tool | Version | Validation |
 | :--- | :--- | :--- |
 | Docker + Docker Compose | 24+ (≥ 8 GB of RAM allocated to Docker; 10–12 GB if you also bring up the observability stack from AI Lab 08) | `docker info` |
-| **kongctl** | **≥ 1.20.1** | `kongctl version` |
+| **kongctl** | **≥ 1.22.0** | `kongctl version` |
 | jq, curl, openssl, python3 | any recent version | `jq --version && python3 --version` |
 
 The general course prerequisites are in [Installation Prerequisites](../00-setup-entorno/Prerequisitos_Workshop_Kong_Konnect_Instalacion.md).
 
-**Install or update kongctl** (version 1.16 does not know the AI Gateway 2.1/2.2 entities): download the binary for your operating system from the [v1.20.1](https://github.com/Kong/kongctl/releases/tag/v1.20.1) release page (for example `kongctl_darwin_arm64.zip` on a Mac with Apple Silicon), unzip it and place it on your `PATH`:
+**Install or update kongctl** (version versions before 1.22.0 do not know the AI Gateway 2.3 entities): download the binary for your operating system from the [v1.32.0](https://github.com/Kong/kongctl/releases/tag/v1.32.0) release page (for example `kongctl_darwin_arm64.zip` on a Mac with Apple Silicon), unzip it and place it on your `PATH`:
 
 ```bash
 unzip kongctl_*.zip && chmod +x kongctl && mkdir -p ~/.local/bin && mv kongctl ~/.local/bin/
@@ -65,7 +65,7 @@ export PATH="$HOME/.local/bin:$PATH"
 kongctl version
 ```
 
-**Expected result:** `1.20.1` or later.
+**Expected result:** `1.22.0` or later.
 
 !!! tip "Codespaces / machines without a GPU"
     Use a **4-core / 16 GB** Codespace. It works with 2 cores, but model responses will take considerably longer. On a Mac with Apple Silicon you can use **Ollama installed on the host** (it uses the chip's GPU and is much faster): install Ollama and export `AIGW_OLLAMA_MODE=host` before running the setup.
@@ -75,11 +75,11 @@ kongctl version
 1. Log in to [Konnect](https://cloud.konghq.com) with your course user.
 2. In the menu, open **AI Gateway** and create a new one (**New AI Gateway**).
 3. Name: **`TUPREFIJO-ai-gw`** (use your `DEMO_PREFIX`, for example `jperez-ai-gw`).
-4. Version: **2.2**. Deployment: self-managed Data Plane (*self-hosted*).
+4. Version: **2.3**. Deployment: self-managed Data Plane (*self-hosted*).
 5. You do not need to follow the Data Plane deployment wizard: our script will take care of it.
 
 !!! warning "Exact version"
-    In AI Gateway 2.2 the Data Plane must have **exactly** the same version as the gateway in Konnect. The script uses `kong/kong-ai-gateway:2.2.0`; if your gateway ended up on a different version, change it in Konnect or export `KONG_DP_IMAGE` with the equivalent image.
+    Since AI Gateway 2.2 the Data Plane must have **exactly** the same version as the gateway in Konnect. The script uses `kong/kong-ai-gateway:2.3.3`; if your gateway ended up on a different version, change it in Konnect or export `KONG_DP_IMAGE` with the equivalent image.
 
 ## Step 3: Environment variables
 
@@ -107,7 +107,7 @@ The script is **idempotent** (you can re-run it) and performs 8 steps:
 
 | Step | What it does |
 | :--- | :--- |
-| 1/8 | Checks Docker, kongctl ≥ 1.20.1, jq, curl, openssl, python3 |
+| 1/8 | Checks Docker, kongctl ≥ 1.22.0, jq, curl, openssl, python3 |
 | 2/8 | Looks up your AI Gateway `TUPREFIJO-ai-gw` with `GET /v1/ai-gateways` and saves its ID |
 | 3/8 | Generates the API keys for 5 consumers in `~/.kong-workshop/aigw-lab/.env.generated` |
 | 4/8 | Generates the DP certificate and registers it with `POST /v1/ai-gateways/{id}/data-plane-certificates` |
@@ -187,7 +187,7 @@ ai_gateway_auth_strategies:
 
     **Expected result:** `aigw-lab-dp` (healthy), `aigw-lab-redis`, `aigw-lab-wiremock` and `aigw-lab-ollama` in `Up` state.
 
-2. **Data Plane connected:** in Konnect → AI Gateway → `TUPREFIJO-ai-gw` → **Data Plane Nodes**, `aigw-lab-dp-TUPREFIJO` appears with version `2.2.0`. From the terminal:
+2. **Data Plane connected:** in Konnect → AI Gateway → `TUPREFIJO-ai-gw` → **Data Plane Nodes**, `aigw-lab-dp-TUPREFIJO` appears with version `2.3.3`. From the terminal:
 
     ```bash
     curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8110/status/ready
@@ -226,7 +226,7 @@ ai_gateway_auth_strategies:
 
 | Symptom | Likely cause | Solution |
 | :--- | :--- | :--- |
-| `kongctl ... es anterior a 1.20.1` (older than 1.20.1) | Old kongctl on the `PATH` | Step 1; `which -a kongctl` |
+| `kongctl ... es anterior a 1.22.0` (older than 1.22.0) | Old kongctl on the `PATH` | Step 1; `which -a kongctl` |
 | `No encontré el AI Gateway 'X-ai-gw'` (AI Gateway not found) | Different name or wrong region | Check `DEMO_PREFIX` / `KONNECT_ADDR`, or export `AI_GATEWAY_ID` |
 | The DP is *healthy* but does not show up in Konnect | DP version ≠ gateway version | Adjust the version in Konnect or `KONG_DP_IMAGE`; `docker logs aigw-lab-dp` |
 | `port is already allocated` (8010/8110/8089) | Another process is using the port | Export `AIGW_PROXY_PORT`, `AIGW_STATUS_PORT` or `AIGW_WIREMOCK_PORT` and re-run |
@@ -245,4 +245,4 @@ They are not required. If you have your own OpenAI, Anthropic and Gemini keys, y
 
 ## Conclusion
 
-You now have your own AI Gateway 2.2, governed from Konnect with YAML and kongctl, with a Data Plane on your machine and local open-weight models. Next: [AI Lab 01 — Multi-LLM, failover and passthrough](Lab_IA_01_Multi_LLM_Failover.md).
+You now have your own AI Gateway 2.3, governed from Konnect with YAML and kongctl, with a Data Plane on your machine and local open-weight models. Next: [AI Lab 01 — Multi-LLM, failover and passthrough](Lab_IA_01_Multi_LLM_Failover.md).

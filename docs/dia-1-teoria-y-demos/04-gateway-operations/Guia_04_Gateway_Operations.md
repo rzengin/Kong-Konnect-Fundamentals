@@ -116,6 +116,12 @@ flowchart LR
     Y_Combined -->|deck gateway sync| CP
 ```
 
+### Novedad 3.16: niveles de log dinámicos en Data Planes híbridos
+
+Desde Kong Gateway 3.16 se puede subir temporalmente el nivel de log (por ejemplo a `debug`) de un Data Plane en modo híbrido **sin reiniciarlo**, con un tiempo de vida (TTL) tras el cual vuelve solo a su nivel normal. Está documentado para despliegues autogestionados y para Konnect ([Configuring logs](https://developer.konghq.com/gateway/logs/)). Sirve para diagnosticar en producción sin dejar olvidados logs verbosos, que pueden exponer datos sensibles.
+
+Versiones de las herramientas del curso al 14/12/2026: decK **1.70.x** y kongctl **1.32.x** (mínimo exigido: decK 1.70 y kongctl 1.22.0).
+
 ---
 
 ## Arquitectura de Referencia

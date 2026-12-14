@@ -93,7 +93,7 @@ Se preferir rodar tudo em sua própria máquina (Windows, Mac ou Linux), é nece
 
 - **Docker/Docker Compose**
 
-- **decK** (versão `1.65.1` ou superior)
+- **decK** (versão `1.70.3` ou superior)
 - **cURL**
 
 - ** Idiota **

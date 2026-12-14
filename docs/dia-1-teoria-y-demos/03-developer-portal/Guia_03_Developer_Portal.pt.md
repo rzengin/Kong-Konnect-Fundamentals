@@ -123,6 +123,13 @@ Através do Portal e do Catálogo integrado, o **Cadastro de Aplicativos (Autoat
 
 - **Documentação interativa**: Dentro do portal, os esquemas OAS do catálogo são renderizados fornecendo um console interativo ("Experimente") que gera fragmentos de código prontos para uso e permite iniciar solicitações de teste diretamente do navegador.
 
+### Novidade (17/11/2026): temas, layouts e navegação
+
+O Dev Portal do Konnect ganha **temas** (`theme.name`: `mesa`, `grove`, `pebble` ou `ocean`, além de `theme.border_radius`), **cinco layouts de página** que cada página escolhe com uma propriedade do *front matter*, e **navegação configurável** para todo o portal (grupos e itens da barra lateral). Tudo é opcional: as páginas feitas com componentes e snippets continuam funcionando. Na Demonstração 7, convém mostrar a troca de tema antes de editar páginas à mão.
+
+!!! warning "Revisar antes de ministrar"
+    A UI de personalização mudou com esta versão: verifique se os passos e nomes de menu da Demonstração 7 coincidem com o que o Konnect mostra.
+
 ---
 
 ## Sequência de Demonstração

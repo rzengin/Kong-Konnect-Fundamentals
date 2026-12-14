@@ -2,11 +2,11 @@
 # =============================================================================
 # workshop-assets/dia-4/scripts/setup_lab.sh — Lab IA 00 (idempotente)
 #
-#   1. Prerrequisitos (docker, kongctl >= 1.20.1, jq, curl, openssl, python3)
+#   1. Prerrequisitos (docker, kongctl >= 1.22.0, jq, curl, openssl, python3)
 #   2. Tu AI Gateway en Konnect: "<DEMO_PREFIX>-ai-gw" (o AI_GATEWAY_ID exportado)
 #   3. Secretos locales (API keys de los consumers) en $AIGW_STATE_DIR (fuera del repo)
 #   4. Certificado del Data Plane (generado aquí y registrado en tu AI Gateway)
-#   5. Contenedores: DP 2.2 + Redis Stack + WireMock (+ Ollama)
+#   5. Contenedores: DP 2.3 + Redis Stack + WireMock (+ Ollama)
 #   6. Modelos open-weight en Ollama (CPU): llama3.2:1b, qwen3:0.6b, nomic-embed-text
 #   7. Base de conocimiento RAG (Lab IA 05)
 #   8. Configuración base con kongctl (gateway externo, proveedor Ollama, identidad)
@@ -21,12 +21,12 @@ set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 AUTO_MODE=true
 
-header "Día 4 · Lab IA 00 — Setup del AI Gateway 2.2 (Konnect + Data Plane local)"
+header "Día 4 · Lab IA 00 — Setup del AI Gateway 2.3 (Konnect + Data Plane local)"
 
 step "1/8 Prerrequisitos"
 require_cmd docker kongctl jq curl openssl python3
 docker info >/dev/null 2>&1 || die "Docker no está corriendo"
-kongctl_version_ok || die "kongctl $(kongctl version 2>/dev/null | head -1) es anterior a ${KONGCTL_MIN_VERSION}: no conoce las entidades de AI Gateway 2.1/2.2. Actualízalo (Lab IA 00, paso 1)."
+kongctl_version_ok || die "kongctl $(kongctl version 2>/dev/null | head -1) es anterior a ${KONGCTL_MIN_VERSION}: no conoce las entidades de AI Gateway 2.3. Actualízalo (Lab IA 00, paso 1)."
 require_env KONNECT_TOKEN DEMO_PREFIX
 aigw_load_env
 pass "herramientas OK · kongctl $(kongctl version 2>/dev/null | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -1) · Konnect ${KONNECT_API}"
@@ -36,7 +36,7 @@ if [[ -z "${AI_GATEWAY_ID:-}" ]]; then
   mostrar_cmd "curl -s -H 'Authorization: Bearer \$KONNECT_TOKEN' ${KONNECT_API}/v1/ai-gateways"
   AI_GATEWAY_ID=$(konnect GET "/v1/ai-gateways" 2>/dev/null \
     | jq -r --arg n "$AIGW_GATEWAY_NAME" '(.data // .items // [])[] | select(.name==$n or .display_name==$n) | .id' | head -1)
-  [[ -n "$AI_GATEWAY_ID" ]] || die "No encontré el AI Gateway '${AIGW_GATEWAY_NAME}'. Créalo en Konnect (AI Gateway > New AI Gateway, versión 2.2) o exporta AI_GATEWAY_ID."
+  [[ -n "$AI_GATEWAY_ID" ]] || die "No encontré el AI Gateway '${AIGW_GATEWAY_NAME}'. Créalo en Konnect (AI Gateway > New AI Gateway, versión 2.3) o exporta AI_GATEWAY_ID."
 fi
 GW_JSON=$(konnect GET "/v1/ai-gateways/${AI_GATEWAY_ID}") || die "AI Gateway ${AI_GATEWAY_ID} no accesible con tu KONNECT_TOKEN (¿región? KONNECT_ADDR=${KONNECT_ADDR})"
 save_generated AI_GATEWAY_ID "$AI_GATEWAY_ID"

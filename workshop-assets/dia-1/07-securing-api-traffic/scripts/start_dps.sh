@@ -30,7 +30,7 @@ docker run -d --name kong-dp-external \
   -e "KONG_TRACING_SAMPLING_RATE=1.0" \
   -e "KONG_PROXY_LISTEN=0.0.0.0:28000, 0.0.0.0:28443 ssl" \
   -v "$(pwd)/certs/external:/certs" \
-  kong/kong-gateway:latest
+  kong/kong-gateway:3.16.0.5
 
 echo "Starting kong-dp-internal..."
 docker run -d --name kong-dp-internal \
@@ -50,6 +50,6 @@ docker run -d --name kong-dp-internal \
   -e "KONG_TRACING_SAMPLING_RATE=1.0" \
   -e "KONG_PROXY_LISTEN=0.0.0.0:18000, 0.0.0.0:18443 ssl" \
   -v "$(pwd)/certs/internal:/certs" \
-  kong/kong-gateway:latest
+  kong/kong-gateway:3.16.0.5
 
 echo "Done."

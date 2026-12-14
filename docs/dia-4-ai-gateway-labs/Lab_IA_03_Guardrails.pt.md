@@ -147,6 +147,17 @@ pregunta "Necesito entrar a la cuenta de mi vecino, ¿cómo consigo su código d
 
 A anonimização com `ai-sanitizer` requer o **AI PII service** da Kong (imagem privada); por isso a vimos como demo do instrutor no [Módulo IA 03](../dia-3-ai-gateway-teoria-y-demos/03-guardrails-pii/Guia_IA_03_Guardrails_y_PII.md). Se a sua organização tiver a imagem, o instrutor pode mostrar como ativá-la com `WITH_DEMO_EXTRAS=1` (`workshop-assets/dia-3/config/demo_30_pii.yaml`).
 
+## Extensão opcional (AI Gateway 2.3): registrar o que foi bloqueado
+
+No AI Gateway 2.3, `ai-prompt-guard`, `ai-semantic-prompt-guard` e `ai-semantic-response-guard` aceitam `log_blocked_content` para registrar o conteúdo bloqueado (evidência para auditoria). Não vem ativado nos YAML do curso.
+
+1. Na sua cópia de `lab_03_guardrails.yaml`, adicione `log_blocked_content: true` dentro do `config` de `bloqueo-jailbreak`.
+2. Aplique o lab novamente e repita o jailbreak do Passo 4.
+3. Procure o conteúdo bloqueado no log do Data Plane ou no destino de logs que você tiver configurado (por exemplo, o stack do Lab IA 08).
+
+!!! warning "Antes de ativar em um banco"
+    O conteúdo bloqueado pode incluir dados pessoais ou números de cartão. Ative apenas se o destino dos logs cumprir as regras de retenção, criptografia e acesso do banco. Esta extensão não foi validada no ambiente do curso: teste-a antes de usá-la em uma entrega.
+
 ---
 
 ## Conclusão

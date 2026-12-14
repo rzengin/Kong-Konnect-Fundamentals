@@ -46,7 +46,7 @@ flowchart LR
 | Parâmetro | Valores | Uso |
 | :--- | :--- | :--- |
 | `balancer.algorithm` | `round-robin` (com `weight`), `semantic` (Módulo IA 04), e os algoritmos herdados do `ai-proxy-advanced` (`lowest-latency`, `lowest-usage`, `consistent-hashing`, `priority`) | Distribuir carga, reduzir custos, priorizar |
-| `failover_criteria` | `error`, `timeout`, `http_429`, `http_500`, `http_502`, `http_503`, `http_504` | Quando tentar novamente em outro target |
+| `failover_criteria` | `error`, `timeout`, `http_429`, `http_500`, `http_502`, `http_503`, `http_504`; desde a 2.3 também `http_5xx` e vários 4xx | Quando tentar novamente em outro target |
 | `retries` | inteiro | Quantas novas tentativas no máximo |
 
 !!! tip "Failover transparente"
@@ -76,6 +76,12 @@ Com `formats: [{type: passthrough}]` o gateway **não transforma o body**: o cli
 Cada target declara seu preço (USD por 1M de tokens): `input_cost`, `output_cost`, `cache_read_cost`, `cache_write_cost` e, desde a **2.1**, preços **por modalidade** (`input_cost_list` com `modal: text | image | audio | video`). Esses valores alimentam o Analytics, o orçamento em USD (Módulo IA 02) e o AI Cost Management (Módulo IA 08).
 
 Outros provedores GA na 2.x que podem ser adicionados com mais um `ai_gateway_model_providers`: Kimi, Microsoft Foundry (`azure` + `foundry`), SageMaker e Bedrock AgentCore com AWS IAM / SigV4.
+
+### 1.6 Novidades do AI Gateway 2.3 (GA em 04/11/2026)
+
+- **Mais critérios de failover:** `http_5xx` (qualquer 5xx, incluindo 501 ou 522, que o nginx não tenta novamente por conta própria) e códigos 4xx específicos (`http_400`, `http_401`, `http_402`, `http_405`, `http_408`, `http_409`, `http_413`, `http_415`, `http_422`, `http_522`, `http_529`). Os 429 e 5xx configurados contam para o *circuit breaker* do target. O modelo `chat-resiliente` do Lab IA 01 usa `http_5xx`.
+- **Novos provedores e APIs:** Baseten; APIs nativas OpenAI e Anthropic do Bedrock Runtime; modelos Bedrock Mantle; passthrough nativo da Interactions API do Gemini e do Vertex; opção `vpc_endpoint` para enviar o tráfego do Bedrock por um endpoint VPC próprio (relevante em bancos sem saída direta para a Internet).
+- **Preços dinâmicos:** catálogo de preços por nó (`dynamic_pricing`) que o gateway consulta para calcular o custo de cada requisição. Visto no Módulo IA 08.
 
 ---
 

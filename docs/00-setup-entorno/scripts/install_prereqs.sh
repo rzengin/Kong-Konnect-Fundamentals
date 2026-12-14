@@ -14,10 +14,10 @@ echo -e "${YELLOW} Instalando Prerrequisitos (Mac/Linux)        ${NC}"
 echo -e "${YELLOW}======================================================${NC}\n"
 
 OS="$(uname -s)"
-DECK_VERSION="1.65.1"
-KONGCTL_VERSION="1.20.1"
-# Días 3-4 (AI Gateway 2.x): kongctl < 1.20.1 no conoce las entidades de AI Gateway 2.1/2.2.
-KONGCTL_MIN_VERSION="1.20.1"
+DECK_VERSION="1.70.3"
+KONGCTL_VERSION="1.32.0"
+# Días 3-4 (AI Gateway 2.x): kongctl < 1.22.0 no conoce las entidades de AI Gateway 2.3.
+KONGCTL_MIN_VERSION="1.22.0"
 
 # true si kongctl está instalado y su versión es >= KONGCTL_MIN_VERSION
 kongctl_ok() {

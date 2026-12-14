@@ -78,7 +78,8 @@ ai_gateway_models:
         # la caída del nodo de inferencia). El gateway reintenta en el siguiente
         # target sin que el cliente se entere.
         algorithm: round-robin
-        failover_criteria: [error, timeout, http_500, http_502, http_503, http_504]
+        # AI Gateway 2.3: http_5xx cubre cualquier 5xx (incluidos 501 o 522).
+        failover_criteria: [error, timeout, http_5xx]
         retries: 3
     targets:
       - name: !env AIGW_MODELO_CODIGO

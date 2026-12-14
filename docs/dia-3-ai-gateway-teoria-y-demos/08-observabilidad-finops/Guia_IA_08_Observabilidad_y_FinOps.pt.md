@@ -17,7 +17,7 @@ flowchart LR
   classDef obs fill:#d1fae5,stroke:#059669,stroke-width:2px,color:#064e3b,rx:10,ry:10;
   classDef bill fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12,rx:10,ry:10;
 
-  DP["AI Gateway DP 2.2"]:::dp
+  DP["AI Gateway DP 2.3"]:::dp
   KA["1 · Konnect Analytics de IA<br/>automático: tokens, custo,<br/>latência, cache hits, 429, MCP, A2A"]:::cp
   OT["OTel Collector :4318<br/>rede kong-workshop"]:::obs
   OO[("2a · OpenObserve :5080<br/>traces · métricas · logs<br/>dashboards · alertas")]:::obs
@@ -52,11 +52,21 @@ flowchart LR
 | Quem está perto do seu orçamento? | Policy de orçamento (Módulo IA 02) + alertas no OpenObserve |
 | Quanto faturo para cada cliente / unidade de negócio? | Metering & Billing (meter → feature → plan → customer → fatura) |
 
-**AI Summit 2026:** o **AI Cost Management** (atribuição de gasto por agente/modelo) e o **Advanced AI Observability** (traces de conversas multi-turno) estão em **early access**: hoje os custos por target já alimentam o Analytics e os traces OTel são vistos no OpenObserve/Phoenix.
+**AI Management no Konnect (04/11/2026):** o **AI Cost Management** (catálogo de preços, atribuição de gasto por equipe, *harness* ou app, orçamentos rígidos e flexíveis, painel de custos) está disponível e incluído com o AI Gateway no Konnect, sem SKU à parte; a função *Opportunities* continua anunciada como *coming soon*. O rastreamento por sessão e turno do **Advanced AI Observability** (passos de agente, tools e modelos) consta como *coming soon* no anúncio. No curso, os custos por target alimentam o Analytics e os traces OTel são vistos no OpenObserve/Phoenix.
 
 ### 1.4 Extensibilidade: Custom Policies (2.2)
 
 `ai_gateway_custom_policies` (`type: streaming`) permite publicar **código Lua** a partir do Konnect para todos os Data Planes **sem reconstruir imagens** (GA no produto, **beta** no kongctl). Exemplo do Demo Track: uma policy que adiciona `X-Gobierno-IA` e `X-Gobierno-Consumer` a cada resposta (`workshop-assets/dia-3/config/demo_80_custom_policy.yaml`).
+
+### 1.5 Novidades do AI Gateway 2.3 para FinOps e observabilidade
+
+- **Preços dinâmicos** (`dynamic_pricing`, ativo por padrão): um catálogo de preços por nó que o `ai-proxy-advanced` consulta para calcular o custo de cada requisição. É atualizado a cada 60 s a partir de `dynamic_pricing_uri` (`http(s)://`, ou `file://` para ambientes sem Internet); em gateways do Konnect, se não for definido, usa-se o catálogo do Konnect. Aceita *overrides* com data de término para preços negociados.
+- **Custo de tools do provedor** (web search, web fetch, file search, MCP remoto), somado a `usage.cost` e detalhado em `usage.tool_cost`.
+- **Etiquetas de custo:** cabeçalhos `ai-cost-*` (ou nomes configurados) que chegam ao Analytics como campos `ai_cost.*`, para atribuir gasto a projeto, centro de custo ou canal.
+- **Métricas:** `input_tokens` / `output_tokens` com detalhamento para todas as categorias GenAI (incluindo embeddings); métricas de compressão do Headroom no Analytics; no plugin `opentelemetry`, `metrics.enable_credential_attribute` e `metrics.enable_principal_attribute` adicionam a credencial ou o principal às métricas de tokens e custo (`gen_ai.client.token.usage`, `kong.gen_ai.llm.cost`).
+
+!!! note "Por que importa no setor bancário"
+    Com preços dinâmicos e etiquetas de custo, o gasto com IA é atribuído a centros de custo com o mesmo detalhe do resto da infraestrutura, e com `file://` funciona em Data Planes sem saída para a Internet. A Kong também publicou um guia para integrar o AI Gateway com plataformas FinOps (05/11/2026).
 
 ---
 

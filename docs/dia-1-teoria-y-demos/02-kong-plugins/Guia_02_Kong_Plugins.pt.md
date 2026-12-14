@@ -60,6 +60,16 @@ Abaixo está uma lista dos principais plugins oficiais disponíveis no ecossiste
 
  **[Navegue por todos os plug-ins no Kong Plugin Hub](https://docs.konghq.com/hub/)**
 
+### Novidades do Kong Gateway 3.16 para plugins
+
+O curso usa o Kong Gateway **3.16.0.5** (a 3.16 foi lançada em 15/09/2026).
+
+- **Campos de plugin dinâmicos com CEL (*expressible fields*):** alguns campos de configuração podem ser calculados por requisição com uma expressão CEL, usando o valor estático como reserva se a expressão falhar. Exemplos: `limit` e `custom_key` no `rate-limiting-advanced`, `custom_key` no `rate-limiting` e regras `allow_when` / `deny_when` no `acl`.
+- **Ordem dinâmica de plugins:** novo algoritmo opcional `priority_preserving`; o anterior passa a se chamar `legacy` (parâmetro `plugin_ordering_algorithm`).
+- **Registrar sem bloquear (*tap mode*):** o `request-validator` pode registrar requisições inválidas sem rejeitá-las, como o `json-threat-protection` já fazia. Útil para introduzir validações em produção sem risco.
+- **Kafka:** `kafka-upstream`, `kafka-log` e `confluent` podem comprimir as mensagens.
+- **Mudança incompatível:** o motor CEL das condições de plugins passou de `cel-rust` para `cel-cpp`. Por exemplo, uma chave inexistente em um mapa agora gera o erro `no such key` em vez de `null`. As demos do curso não usam condições CEL, mas é preciso revisar isso nos clientes que as usam antes de atualizar.
+
 ---
 
 ## Sequência de Demonstração

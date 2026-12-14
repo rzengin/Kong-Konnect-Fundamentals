@@ -37,7 +37,7 @@ flowchart LR
 | Temas proibidos | `ai-semantic-prompt-guard` | **Embeddings** + similaridade contra `deny_prompts` (Redis) | `400` mesmo que as palavras mudem |
 | PII | `ai-sanitizer` + AI PII service | Detecção de entidades (email, telefone, documento, conta...) | É anonimizada na saída e **restaurada** na resposta |
 
-Outros guardrails disponíveis como policy no AI Gateway 2.2: `ai-aws-guardrails`, `ai-azure-content-safety`, `ai-gcp-model-armor`, `ai-lakera-guard`, `ai-nvidia-nemo-guardrail`, `ai-custom-guardrail`, `ai-semantic-response-guard` (sobre a **resposta**) e `ai-llm-as-judge`.
+Outros guardrails disponíveis como policy no AI Gateway 2.2+: `ai-aws-guardrails`, `ai-azure-content-safety`, `ai-gcp-model-armor`, `ai-lakera-guard`, `ai-nvidia-nemo-guardrail`, `ai-custom-guardrail`, `ai-semantic-response-guard` (sobre a **resposta**) e `ai-llm-as-judge`.
 
 ### 1.2 Regex vs. semântica
 
@@ -72,6 +72,14 @@ config:
 | LLM02 Sensitive Information Disclosure | `ai-sanitizer` (PII), `ai-prompt-guard` (PAN), `ai-semantic-response-guard` |
 | LLM06 Excessive Agency | ACL de tools MCP e agentes (Módulos IA 06 e 07) |
 | LLM10 Unbounded Consumption | Cotas de tokens e orçamento (Módulo IA 02) |
+
+### 1.5 Novidades do AI Gateway 2.3 para guardrails e conformidade
+
+- **`log_blocked_content`** em `ai-prompt-guard`, `ai-semantic-prompt-guard` e `ai-semantic-response-guard`: registra o conteúdo bloqueado para auditoria. Ative apenas se o destino dos logs cumprir as regras de retenção e de dados pessoais do banco.
+- **`log_sanitization`** (opcional) nos plugins de logging (`http-log`, `file-log`, `tcp-log`, `udp-log`, `syslog`, `loggly`, `solace-log`, `kafka-log`): mascara dados sensíveis antes de emitir a entrada de log.
+- **Mudança incompatível no `ai-nvidia-nemo-guardrail`:** o prefixo de autenticação padrão passou a ser vazio (antes `Bearer `) e a guarda de resposta avalia toda a conversa, não só a resposta do assistente. Se um cliente usa NeMo Guardrails, revise a configuração antes de atualizar.
+
+Exercício opcional: ver "Extensão opcional (AI Gateway 2.3)" no Lab IA 03.
 
 ---
 

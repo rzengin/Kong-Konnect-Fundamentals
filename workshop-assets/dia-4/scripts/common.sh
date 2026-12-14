@@ -73,7 +73,7 @@ aigw_load_env() {
   KONNECT_REGION="${KONNECT_ADDR#https://}"; KONNECT_REGION="${KONNECT_REGION%%.*}"
   export KONNECT_API="${KONNECT_ADDR}"
   : "${AIGW_GATEWAY_NAME:=${DEMO_PREFIX:-alumno}-ai-gw}"
-  : "${KONG_DP_IMAGE:=kong/kong-ai-gateway:2.2.0}"
+  : "${KONG_DP_IMAGE:=kong/kong-ai-gateway:2.3.3}"
   : "${AIGW_PROXY_PORT:=8010}"
   export PROXY_URL="${PROXY_URL:-http://localhost:${AIGW_PROXY_PORT}}"
   # Modelos open-weight (CPU). Cambiarlos aquí o exportarlos antes del setup.
@@ -120,7 +120,7 @@ require_env() {
   (( missing == 0 )) || die "Exporta las variables que faltan (KONNECT_TOKEN, DEMO_PREFIX) o activa tu perfil kong-env."
 }
 
-KONGCTL_MIN_VERSION=1.20.1
+KONGCTL_MIN_VERSION=1.22.0
 kongctl_version_ok() {
   local v; v=$(kongctl version 2>/dev/null | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
   [[ -n "$v" ]] && [[ "$(printf '%s\n%s\n' "$KONGCTL_MIN_VERSION" "$v" | sort -V | head -1)" == "$KONGCTL_MIN_VERSION" ]]
